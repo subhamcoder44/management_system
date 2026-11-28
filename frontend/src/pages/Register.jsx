@@ -57,7 +57,7 @@ function Register() {
           </div>
         </div>
         <h2 className="text-center text-3xl font-extrabold text-gray-900">Create Teacher Account</h2>
-        <p className="mt-2 text-center text-sm text-gray-600">BPC Institute of Technology</p>
+        <p className="mt-2 text-center text-sm text-gray-600">Student Management System</p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
@@ -103,7 +103,7 @@ function Register() {
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-gray-400" />
                 </div>
-                <input type="email" name="email" required placeholder="you@bpc.edu"
+                <input type="email" name="email" required placeholder="you@campus.edu"
                   value={formData.email} onChange={handleChange}
                   className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" />
               </div>

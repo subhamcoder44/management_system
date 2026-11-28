@@ -1,45 +1,85 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../context/AuthContextInterface';
-import { useNavigate, Link } from 'react-router-dom';
-import { LogOut, User } from 'lucide-react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { LogOut, User, LayoutDashboard, Users, GraduationCap, UserCheck, PieChart } from 'lucide-react';
 
 function Navbar() {
   const { user, role, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     logout();
     navigate('/');
   };
 
+  const teacherNav = [
+    { to: '/teacher/dashboard', label: 'Overview', icon: LayoutDashboard },
+    { to: '/teacher/students', label: 'Students', icon: Users },
+    { to: '/teacher/marks', label: 'Marks', icon: GraduationCap },
+    { to: '/teacher/attendance', label: 'Attendance', icon: UserCheck },
+    { to: '/teacher/analytics', label: 'Analytics', icon: PieChart },
+  ];
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-2xl border-b border-white/50 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)]">
+    <nav className="fixed top-3 left-3 right-3 z-50 rounded-2xl glass-3d">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-18 py-3">
-          <div className="flex items-center">
-            <Link to={role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard'} className="group flex items-center gap-2">
-              <div className="bg-gradient-to-br from-indigo-600 to-purple-600 p-2 rounded-xl shadow-lg transform group-hover:rotate-6 transition-transform">
-                <div className="w-5 h-5 text-white flex items-center justify-center font-black text-xs italic">B</div>
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center gap-6">
+            <Link
+              to={role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard'}
+              className="group flex items-center gap-3 perspective-1000"
+            >
+              <div className="bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 p-2 rounded-xl shadow-[0_8px_20px_rgba(99,102,241,0.45)] transform group-hover:rotate-y-12 group-hover:scale-105 transition-all duration-300">
+                <div className="w-5 h-5 text-white flex items-center justify-center font-black text-xs italic">
+                  S
+                </div>
               </div>
-              <span className="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 tracking-tight">
-                BPC <span className="text-indigo-600 italic">Institute</span>
+              <span className="text-lg sm:text-xl font-black text-white tracking-tight">
+                Student <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400 italic">Portal</span>
               </span>
             </Link>
+
+            {role === 'teacher' && (
+              <div className="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+                {teacherNav.map((item) => {
+                  const Icon = item.icon;
+                  const active = location.pathname.startsWith(item.to);
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                        active
+                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/30'
+                          : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </div>
-          <div className="flex items-center gap-4">
+
+          <div className="flex items-center gap-3">
             {user && (
               <>
-                <div className="hidden md:flex items-center px-4 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-slate-600 shadow-inner">
-                  <User className="w-3.5 h-3.5 mr-2 text-indigo-500" />
+                <div className="hidden md:flex items-center px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full text-slate-200">
+                  <User className="w-3.5 h-3.5 mr-2 text-cyan-400" />
                   <span className="text-xs font-bold tracking-wide uppercase">{user.name}</span>
-                  <span className="mx-2 text-slate-300">|</span>
-                  <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-md font-black uppercase tracking-tighter">{role}</span>
+                  <span className="mx-2 text-white/20">|</span>
+                  <span className="text-[10px] bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 px-2 py-0.5 rounded-md font-black uppercase tracking-tight">
+                    {role}
+                  </span>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="inline-flex items-center px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 shadow-[0_4px_12px_rgba(244,63,94,0.3)] hover:shadow-[0_6px_20px_rgba(244,63,94,0.4)] transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                  className="btn-3d inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 shadow-[0_6px_18px_rgba(244,63,94,0.35)] cursor-pointer"
                 >
-                  <LogOut className="w-3.5 h-3.5 mr-2" />
+                  <LogOut className="w-3.5 h-3.5 mr-1.5" />
                   Sign Out
                 </button>
               </>

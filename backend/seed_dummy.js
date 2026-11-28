@@ -55,7 +55,7 @@ async function seedDummyStudents() {
 
     const rollNo = `${dept}D${seq}`;
     const registrationNo = `REG${admissionYear}${String(i).padStart(4, '0')}`;
-    const email = `dummy${seq}@test.bpc.edu`;
+    const email = `dummy${seq}@test.campus.edu`;
     const gender = pick(GENDERS, i);
     const dob = randomDob(admissionYear);
     const phone = `98${String(10000000 + i).slice(-8)}`;
@@ -93,7 +93,7 @@ async function seedDummyStudents() {
   console.log(`\n✅ Done — ${inserted} inserted, ${updated} updated`);
   console.log(`📊 Total students in database: ${total}`);
   console.log('\n🔑 Login any dummy student with password: student123');
-  console.log('   Example: dummy001@test.bpc.edu or roll CSTD001');
+  console.log('   Example: dummy001@test.campus.edu or roll CSTD001');
 }
 
 seedDummyStudents()

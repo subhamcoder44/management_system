@@ -2,7 +2,10 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-const UPLOAD_DIR = process.env.UPLOAD_DIR || 'uploads';
+const rawUploadDir = process.env.UPLOAD_DIR || 'uploads';
+const UPLOAD_DIR = path.isAbsolute(rawUploadDir)
+  ? rawUploadDir
+  : path.resolve(__dirname, '..', rawUploadDir);
 
 // Ensure uploads directory exists
 if (!fs.existsSync(UPLOAD_DIR)) {
@@ -26,7 +29,9 @@ const fileFilter = (req, file, cb) => {
   if (extname && mimetype) {
     cb(null, true);
   } else {
-    cb(new Error('Only image files are allowed!'), false);
+    const err = new Error('Only image files are allowed!');
+    err.status = 400;
+    cb(err, false);
   }
 };
 
@@ -35,5 +40,7 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
   fileFilter,
 });
+
+upload.UPLOAD_DIR = UPLOAD_DIR;
 
 module.exports = upload;

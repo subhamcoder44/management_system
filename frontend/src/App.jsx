@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { AuthContext } from './context/AuthContextInterface';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
+import Scene3DBackground from './components/Scene3DBackground';
 
 // Pages
 import StudentPortal from './pages/StudentPortal';
@@ -19,11 +20,12 @@ import AnalyticsDashboard from './pages/AnalyticsDashboard';
 import MarkAttendance from './pages/MarkAttendance';
 
 function AppInner() {
-  const { token } = useContext(AuthContext);
+  const { token, role } = useContext(AuthContext);
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen bg-[#030712] text-slate-100 flex flex-col relative selection:bg-indigo-500/40 selection:text-white">
+      <Scene3DBackground variant={role === 'teacher' ? 'teacher' : role === 'student' ? 'student' : 'default'} />
       {token && <Navbar />}
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Routes>
           {/* ── Public Routes ─────────────────────────────────── */}
           {/* Default landing = student portal */}

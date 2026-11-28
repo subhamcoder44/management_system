@@ -2,7 +2,10 @@ const PDFDocument = require('pdfkit');
 const path = require('path');
 const fs = require('fs');
 
-const UPLOAD_DIR = process.env.UPLOAD_DIR || 'uploads';
+const rawUploadDir = process.env.UPLOAD_DIR || 'uploads';
+const UPLOAD_DIR = path.isAbsolute(rawUploadDir)
+  ? rawUploadDir
+  : path.resolve(__dirname, '..', rawUploadDir);
 
 const COLORS = {
   primary: '#1e3a5f',
@@ -57,7 +60,7 @@ async function generateStudentPDF(student, res) {
   res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
   doc.pipe(res);
 
-  let y = drawHeader(doc, 'Student Profile Report', 'BPC Institute of Technology');
+  let y = drawHeader(doc, 'Student Profile Report', 'Student Management System');
 
   // Photo section
   const photoPath = student.photo
@@ -71,8 +74,15 @@ async function generateStudentPDF(student, res) {
     } catch (_) {}
   }
 
+  const finished = new Promise((resolve, reject) => {
+    res.on('finish', resolve);
+    res.on('error', reject);
+    doc.on('error', reject);
+  });
+
   // Student name banner
-  doc.rect(40, y, doc.page.width - hasPhoto ? 200 : 520, 50).fill(COLORS.light);
+  const bannerWidth = hasPhoto ? doc.page.width - 200 : doc.page.width - 80;
+  doc.rect(40, y, bannerWidth, 50).fill(COLORS.light);
   doc.fillColor(COLORS.primary).fontSize(18).font('Helvetica-Bold')
     .text(student.name, 55, y + 14);
   y += 60;
@@ -124,18 +134,24 @@ async function generateStudentPDF(student, res) {
   doc.rect(0, doc.page.height - 40, doc.page.width, 40).fill(COLORS.primary);
   doc.fillColor(COLORS.white).fontSize(9).font('Helvetica')
     .text(
-      `Generated on ${new Date().toLocaleString('en-IN')}  |  BPC Institute of Technology`,
+      `Generated on ${new Date().toLocaleString('en-IN')}  |  Student Management System`,
       40,
       doc.page.height - 28,
       { align: 'center' }
     );
 
   doc.end();
+  await finished;
 }
 
 // ─── Department PDF ───────────────────────────────────────────────────────────
 async function generateDepartmentPDF(students, department, res) {
   const doc = new PDFDocument({ size: 'A4', layout: 'landscape', margin: 40 });
+  const finished = new Promise((resolve, reject) => {
+    res.on('finish', resolve);
+    res.on('error', reject);
+    doc.on('error', reject);
+  });
 
   const filename = `department_${department}_students.pdf`;
   res.setHeader('Content-Type', 'application/pdf');
@@ -220,13 +236,14 @@ async function generateDepartmentPDF(students, department, res) {
   doc.rect(0, doc.page.height - 40, doc.page.width, 40).fill(COLORS.primary);
   doc.fillColor(COLORS.white).fontSize(9).font('Helvetica')
     .text(
-      `Generated on ${new Date().toLocaleString('en-IN')}  |  BPC Institute of Technology`,
+      `Generated on ${new Date().toLocaleString('en-IN')}  |  Student Management System`,
       40,
       doc.page.height - 28,
       { align: 'center' }
     );
 
   doc.end();
+  await finished;
 }
 
 module.exports = { generateStudentPDF, generateDepartmentPDF };

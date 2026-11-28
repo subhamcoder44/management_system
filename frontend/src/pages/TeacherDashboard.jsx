@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import api from '../api/axios';
 import StatCard from '../components/StatCard';
-import { Users, BookOpen, GraduationCap, Download, PieChart, UserCheck } from 'lucide-react';
+import Tilt3DCard from '../components/Tilt3DCard';
+import { Users, BookOpen, GraduationCap, PieChart, UserCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 function TeacherDashboard() {
@@ -26,42 +27,44 @@ function TeacherDashboard() {
     fetchStats();
   }, [fetchStats]);
 
-  if (loading) return <div className="p-8 text-center">Loading dashboard...</div>;
-  if (error) return <div className="p-8 text-center text-red-600">{error}</div>;
+  if (loading) return <div className="pt-32 p-8 text-center text-slate-300 font-bold">Loading dashboard...</div>;
+  if (error) return <div className="pt-32 p-8 text-center text-rose-400 font-bold">{error}</div>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/50 pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
           <div>
-            <h1 className="text-4xl font-black text-slate-900 tracking-tight">Dashboard</h1>
-            <p className="text-slate-500 font-medium italic">Welcome back to your department control center.</p>
+            <h1 className="text-4xl font-black text-white tracking-tight">Dashboard</h1>
+            <p className="text-slate-400 font-medium italic mt-1">
+              Welcome back to your department control center.
+            </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => navigate('/teacher/marks')}
-              className="inline-flex items-center px-6 py-3 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] transition-all transform hover:-translate-y-0.5"
+              className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-[0_8px_20px_rgba(16,185,129,0.35)] cursor-pointer"
             >
               <GraduationCap className="w-4 h-4 mr-2" />
               Enter Marks
             </button>
             <button
               onClick={() => navigate('/teacher/analytics')}
-              className="inline-flex items-center px-6 py-3 rounded-2xl text-sm font-bold text-slate-800 bg-white border border-slate-200 hover:bg-slate-50 shadow-sm transition-all transform hover:-translate-y-0.5"
+              className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-slate-200 glass-3d hover:bg-white/10 cursor-pointer"
             >
-              <PieChart className="w-4 h-4 mr-2 text-indigo-600" />
+              <PieChart className="w-4 h-4 mr-2 text-cyan-400" />
               Analytics
             </button>
             <button
               onClick={() => navigate('/teacher/attendance')}
-              className="inline-flex items-center px-6 py-3 rounded-2xl text-sm font-bold text-slate-800 bg-white border border-slate-200 hover:bg-slate-50 shadow-sm transition-all transform hover:-translate-y-0.5"
+              className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-slate-200 glass-3d hover:bg-white/10 cursor-pointer"
             >
-              <UserCheck className="w-4 h-4 mr-2 text-indigo-600" />
+              <UserCheck className="w-4 h-4 mr-2 text-indigo-400" />
               Attendance
             </button>
             <button
               onClick={() => navigate('/teacher/students')}
-              className="inline-flex items-center px-6 py-3 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] transition-all transform hover:-translate-y-0.5"
+              className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-[0_8px_20px_rgba(139,92,246,0.4)] cursor-pointer"
             >
               <Users className="w-4 h-4 mr-2" />
               Manage Directory
@@ -69,70 +72,78 @@ function TeacherDashboard() {
           </div>
         </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <StatCard
-          title="Total Students"
-          value={stats.total}
-          icon={<Users className="w-6 h-6 text-indigo-600" />}
-          bgClass="bg-indigo-50"
-        />
-        <StatCard
-          title="Departments"
-          value={stats.deptStats.length}
-          icon={<BookOpen className="w-6 h-6 text-purple-600" />}
-          bgClass="bg-purple-50"
-        />
-        <StatCard
-          title="Semesters"
-          value={stats.semStats.length}
-          icon={<GraduationCap className="w-6 h-6 text-blue-600" />}
-          bgClass="bg-blue-50"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {/* Department Distribution */}
-        <div className="bg-white/80 backdrop-blur-xl p-8 rounded-[2rem] border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-          <h2 className="text-xl font-black text-slate-800 mb-6 flex items-center gap-2">
-            <span className="w-2 h-6 bg-indigo-500 rounded-full"></span>
-            Department Reach
-          </h2>
-          <div className="space-y-4">
-            {stats.deptStats.map((dept, index) => (
-              <div key={index} className="flex justify-between items-center group bg-slate-50/50 hover:bg-white p-4 rounded-2xl border border-transparent hover:border-slate-100 transition-all hover:shadow-md">
-                <span className="font-bold text-slate-700">{dept.department}</span>
-                <span className="bg-indigo-600 text-white py-1.5 px-4 rounded-xl text-xs font-black shadow-lg shadow-indigo-200">
-                  {dept.count} Students
-                </span>
-              </div>
-            ))}
-            {stats.deptStats.length === 0 && (
-              <p className="text-slate-400 font-medium italic text-center py-4">No department logs found.</p>
-            )}
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-10">
+          <StatCard
+            title="Total Students"
+            value={stats.total}
+            icon={<Users className="w-6 h-6 text-cyan-300" />}
+            bgClass="bg-cyan-500/15"
+          />
+          <StatCard
+            title="Departments"
+            value={stats.deptStats.length}
+            icon={<BookOpen className="w-6 h-6 text-purple-300" />}
+            bgClass="bg-purple-500/15"
+          />
+          <StatCard
+            title="Semesters"
+            value={stats.semStats.length}
+            icon={<GraduationCap className="w-6 h-6 text-indigo-300" />}
+            bgClass="bg-indigo-500/15"
+          />
         </div>
 
-        {/* Semester Distribution */}
-        <div className="bg-white/80 backdrop-blur-xl p-8 rounded-[2rem] border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-          <h2 className="text-xl font-black text-slate-800 mb-6 flex items-center gap-2">
-            <span className="w-2 h-6 bg-purple-500 rounded-full"></span>
-            Academic Status
-          </h2>
-          <div className="space-y-4">
-            {stats.semStats.map((sem, index) => (
-              <div key={index} className="flex justify-between items-center group bg-slate-50/50 hover:bg-white p-4 rounded-2xl border border-transparent hover:border-slate-100 transition-all hover:shadow-md">
-                <span className="font-bold text-slate-700 px-1">Semester {sem.semester}</span>
-                <span className="bg-purple-600 text-white py-1.5 px-4 rounded-xl text-xs font-black shadow-lg shadow-purple-200">
-                  {sem.count} Students
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <Tilt3DCard intensity={4} scale={1.008} className="rounded-[2rem]">
+            <div className="glass-3d p-8 rounded-[2rem] h-full">
+              <h2 className="text-xl font-black text-white mb-6 flex items-center gap-2.5">
+                <span className="w-2 h-6 bg-indigo-500 rounded-full shadow-[0_0_12px_rgba(99,102,241,0.7)]" />
+                Department Reach
+              </h2>
+              <div className="space-y-3.5">
+                {stats.deptStats.map((dept, index) => (
+                  <div
+                    key={index}
+                    className="flex justify-between items-center bg-white/5 hover:bg-white/10 p-4 rounded-2xl border border-white/10 transition-all"
+                  >
+                    <span className="font-bold text-slate-200">{dept.department}</span>
+                    <span className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-1.5 px-4 rounded-xl text-xs font-black shadow-lg shadow-indigo-500/25">
+                      {dept.count} Students
+                    </span>
+                  </div>
+                ))}
+                {stats.deptStats.length === 0 && (
+                  <p className="text-slate-400 font-medium italic text-center py-6">No department logs found.</p>
+                )}
               </div>
-            ))}
-             {stats.semStats.length === 0 && (
-              <p className="text-slate-400 font-medium italic text-center py-4">No active semester stats.</p>
-            )}
-          </div>
+            </div>
+          </Tilt3DCard>
+
+          <Tilt3DCard intensity={4} scale={1.008} className="rounded-[2rem]">
+            <div className="glass-3d p-8 rounded-[2rem] h-full">
+              <h2 className="text-xl font-black text-white mb-6 flex items-center gap-2.5">
+                <span className="w-2 h-6 bg-cyan-400 rounded-full shadow-[0_0_12px_rgba(34,211,238,0.7)]" />
+                Academic Status
+              </h2>
+              <div className="space-y-3.5">
+                {stats.semStats.map((sem, index) => (
+                  <div
+                    key={index}
+                    className="flex justify-between items-center bg-white/5 hover:bg-white/10 p-4 rounded-2xl border border-white/10 transition-all"
+                  >
+                    <span className="font-bold text-slate-200 px-1">Semester {sem.semester}</span>
+                    <span className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-1.5 px-4 rounded-xl text-xs font-black shadow-lg shadow-cyan-500/25">
+                      {sem.count} Students
+                    </span>
+                  </div>
+                ))}
+                {stats.semStats.length === 0 && (
+                  <p className="text-slate-400 font-medium italic text-center py-6">No active semester stats.</p>
+                )}
+              </div>
+            </div>
+          </Tilt3DCard>
         </div>
-      </div>
       </div>
     </div>
   );

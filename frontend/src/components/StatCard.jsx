@@ -1,19 +1,28 @@
 import React from 'react';
+import Tilt3DCard from './Tilt3DCard';
 
 function StatCard({ title, value, icon, bgClass }) {
   return (
-    <div className="group bg-white/80 backdrop-blur-xl rounded-[1.5rem] border border-white/60 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgb(139,92,246,0.1)] transition-all transform hover:-translate-y-1 relative overflow-hidden">
-      <div className="flex justify-between items-start relative z-10">
-        <div className="flex-1">
-          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">{title}</h3>
-          <p className="text-4xl font-black text-slate-900 tracking-tight">{value}</p>
+    <Tilt3DCard intensity={10} className="rounded-[1.75rem]">
+      <div className="group glass-3d rounded-[1.75rem] p-6 relative overflow-hidden">
+        <div className="flex justify-between items-start relative z-10">
+          <div className="flex-1">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              {title}
+            </h3>
+            <p className="text-4xl font-black text-white tracking-tight drop-shadow-[0_4px_12px_rgba(99,102,241,0.35)]">
+              {value}
+            </p>
+          </div>
+          <div
+            className={`p-4 rounded-2xl ${bgClass} border border-white/15 shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}
+          >
+            {icon}
+          </div>
         </div>
-        <div className={`p-4 rounded-2xl ${bgClass} shadow-inner transform group-hover:scale-110 group-hover:rotate-6 transition-all`}>
-          {icon}
-        </div>
+        <div className="absolute -bottom-6 -right-6 w-28 h-28 bg-gradient-to-br from-indigo-500/20 to-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
       </div>
-      <div className="absolute -bottom-1 -right-1 w-24 h-24 bg-gradient-to-br from-transparent to-indigo-50/30 rounded-full blur-2xl"></div>
-    </div>
+    </Tilt3DCard>
   );
 }
 

@@ -1,16 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import api from '../api/axios';
 import { AuthContext } from './AuthContextInterface';
+
+const readStoredUser = () => {
+  const storedUser = localStorage.getItem('user');
+  if (!storedUser) return null;
+  try {
+    return JSON.parse(storedUser);
+  } catch {
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    return null;
+  }
+};
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem('token') || null);
   const [role, setRole] = useState(() => localStorage.getItem('role') || null);
-  const [user, setUser] = useState(() => {
-    const storedUser = localStorage.getItem('user');
-    return storedUser ? JSON.parse(storedUser) : null;
-  });
+  const [user, setUser] = useState(readStoredUser);
 
   const [loading] = useState(false);
+
+  const logout = useCallback(() => {
+    setToken(null);
+    setRole(null);
+    setUser(null);
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('user');
+  }, []);
+
+  useEffect(() => {
+    const handleExpired = () => logout();
+    window.addEventListener('auth:expired', handleExpired);
+    return () => window.removeEventListener('auth:expired', handleExpired);
+  }, [logout]);
 
   const login = async (identifier, password) => {
     try {
@@ -26,15 +51,6 @@ export const AuthProvider = ({ children }) => {
       console.error(error);
       return { success: false, message: error.response?.data?.message || 'Login failed' };
     }
-  };
-
-  const logout = () => {
-    setToken(null);
-    setRole(null);
-    setUser(null);
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
-    localStorage.removeItem('user');
   };
 
   return (

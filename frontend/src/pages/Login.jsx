@@ -29,7 +29,7 @@ function Login() {
           Sign in to your account
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600">
-          BPC Institute of Technology
+          Student Management System
         </p>
       </div>
 
@@ -90,8 +90,8 @@ function Login() {
             </div>
             
             <div className="mt-4 border-t border-gray-200 pt-4 text-sm text-gray-500 text-center">
-              <p>Demo Admin: admin@bpc.edu / teacher123</p>
-              <p>Demo Student: rahul@bpc.edu (or CST001) / student123</p>
+              <p>Demo Admin: admin@campus.edu / teacher123</p>
+              <p>Demo Student: rahul@campus.edu (or CST001) / student123</p>
             </div>
             <div className="mt-4 text-sm text-center">
               <span className="text-gray-500">New teacher?{' '}</span>

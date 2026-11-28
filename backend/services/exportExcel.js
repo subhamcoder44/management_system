@@ -44,7 +44,7 @@ function applyHeaderStyle(worksheet) {
 // ─── Department Excel ─────────────────────────────────────────────────────────
 async function generateDepartmentExcel(students, department, res) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'BPC Institute of Technology';
+  workbook.creator = 'Student Management System';
   workbook.created = new Date();
 
   const sheet = workbook.addWorksheet(`${department} Students`, {
@@ -105,7 +105,7 @@ async function generateDepartmentExcel(students, department, res) {
 // ─── Individual Student Excel ─────────────────────────────────────────────────
 async function generateStudentExcel(student, res) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'BPC Institute of Technology';
+  workbook.creator = 'Student Management System';
 
   const sheet = workbook.addWorksheet('Student Profile');
 

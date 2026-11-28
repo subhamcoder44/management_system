@@ -1,1 +1,184 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #030712;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+}
+
+/* ─── 3D Perspective & Transform Utilities ──────────────────────────────────── */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* ─── 3D Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes float3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 24px) rotateX(4deg) rotateY(-4deg);
+  }
+}
+
+@keyframes spinCube3d {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+  }
+}
+
+@keyframes orbitRing3d {
+  0% {
+    transform: rotateX(70deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes auroraPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+@keyframes enter3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(10deg) translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 6s ease-in-out infinite;
+}
+
+.animate-enter-3d {
+  animation: enter3d 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-aurora {
+  animation: auroraPulse 10s ease-in-out infinite;
+}
+
+/* ─── 3D Cube Geometry ──────────────────────────────────────────────────────── */
+.cube-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spinCube3d 22s linear infinite;
+}
+
+.cube-3d-slow {
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(56, 189, 248, 0.04));
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 24px rgba(99, 102, 241, 0.12);
+}
+
+.orbit-ring-3d {
+  transform-style: preserve-3d;
+  animation: orbitRing3d 18s linear infinite;
+}
+
+/* ─── Glass & 3D Interactive Surfaces ───────────────────────────────────────── */
+.glass-3d {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.58));
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px) translateZ(8px);
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* ─── Perspective Grid Floor ────────────────────────────────────────────────── */
+.grid-floor-3d {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(700px) rotateX(68deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.45);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d,
+  .animate-enter-3d,
+  .animate-aurora,
+  .cube-3d,
+  .orbit-ring-3d {
+    animation: none !important;
+  }
+}

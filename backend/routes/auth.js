@@ -9,7 +9,8 @@ const router = express.Router();
 // POST /api/auth/login
 router.post('/login', async (req, res) => {
   try {
-    const { identifier, password } = req.body;
+    const identifier = typeof req.body.identifier === 'string' ? req.body.identifier.trim() : '';
+    const { password } = req.body;
     if (!identifier || !password) {
       return res.status(400).json({ message: 'Email/Roll Number and password are required to login' });
     }
@@ -50,9 +51,16 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/register  (Teacher self-registration)
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, subject, department } = req.body;
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
+    const department = typeof req.body.department === 'string' ? req.body.department.trim() : '';
+    const subject = typeof req.body.subject === 'string' ? req.body.subject.trim() : null;
+    const { password } = req.body;
     if (!name || !email || !password || !department) {
       return res.status(400).json({ message: 'Name, email, department, and password are required' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters' });
     }
     const [existing] = await pool.query('SELECT id FROM teachers WHERE email = ?', [email]);
     if (existing.length > 0) return res.status(409).json({ message: 'An account with this email already exists' });
@@ -73,30 +81,52 @@ router.post('/register', async (req, res) => {
 // POST /api/auth/register/student  (Student self-registration)
 router.post('/register/student', async (req, res) => {
   try {
-    const { name, email, roll_no, registration_no, department, semester, password,
-            gender, dob, blood_group, admission_year, guardian_name, guardian_phone } = req.body;
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
+    const roll_no = typeof req.body.roll_no === 'string' ? req.body.roll_no.trim() : '';
+    const registration_no = typeof req.body.registration_no === 'string' ? req.body.registration_no.trim() : '';
+    const department = typeof req.body.department === 'string' ? req.body.department.trim() : '';
+    const { semester, password, gender, dob, blood_group, admission_year, guardian_name, guardian_phone } = req.body;
 
     if (!name || !email || !roll_no || !department || !semester || !password) {
       return res.status(400).json({ message: 'Name, email, roll number, department, semester, and password are required' });
     }
-    const [existing] = await pool.query('SELECT id FROM students WHERE email = ? OR roll_no = ?', [email, roll_no]);
-    if (existing.length > 0) return res.status(409).json({ message: 'Email or Roll Number already registered' });
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters' });
+    }
+    const semNum = parseInt(semester, 10);
+    if (!Number.isInteger(semNum) || semNum < 1 || semNum > 8) {
+      return res.status(400).json({ message: 'Semester must be a number between 1 and 8' });
+    }
+    const admYear = admission_year ? parseInt(admission_year, 10) : null;
+    if (admission_year && Number.isNaN(admYear)) {
+      return res.status(400).json({ message: 'Invalid admission year' });
+    }
+
+    const regNo = registration_no || roll_no;
+    const [existing] = await pool.query(
+      'SELECT id FROM students WHERE email = ? OR roll_no = ? OR registration_no = ?',
+      [email, roll_no, regNo]
+    );
+    if (existing.length > 0) return res.status(409).json({ message: 'Email, Roll Number, or Registration Number already registered' });
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const regNo = registration_no || roll_no;
     const [result] = await pool.query(
       `INSERT INTO students (name, email, roll_no, registration_no, department, semester, password,
         gender, dob, blood_group, admission_year, guardian_name, guardian_phone)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [name, email, roll_no, regNo, department, parseInt(semester), hashedPassword,
+      [name, email, roll_no, regNo, department, semNum, hashedPassword,
        gender || null, dob || null, blood_group || null,
-       admission_year ? parseInt(admission_year) : null,
+       admYear,
        guardian_name || null, guardian_phone || null]
     );
     const token = generateToken({ id: result.insertId, role: 'student', name, email });
     return res.status(201).json({ token, role: 'student', user: { id: result.insertId, name, email, roll_no, department } });
   } catch (err) {
     console.error('Student register error:', err);
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ message: 'Email, Roll Number, or Registration Number already registered' });
+    }
     res.status(500).json({ message: 'Server error' });
   }
 });
@@ -173,9 +203,12 @@ router.post('/forgot-password/verify', async (req, res) => {
         
         let dobStr = '';
         if (s.dob) {
-          // Fix timezone shift by extracting the local date string properly
-          const d = new Date(s.dob);
-          dobStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          if (typeof s.dob === 'string') {
+            dobStr = s.dob.slice(0, 10);
+          } else {
+            const d = new Date(s.dob);
+            dobStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          }
         }
         
         const extraOk = (extra && dobStr && extra.trim() === dobStr) ||
