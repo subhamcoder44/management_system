@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import api from '../api/axios';
 import StatCard from '../components/StatCard';
 import Tilt3DCard from '../components/Tilt3DCard';
@@ -11,21 +11,23 @@ function TeacherDashboard() {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const fetchStats = useCallback(async () => {
-    try {
-      const response = await api.get('/teachers/stats');
-      setStats(response.data);
-    } catch (err) {
-      console.error(err);
-      setError('Failed to fetch statistics');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchStats();
-  }, [fetchStats]);
+    let active = true;
+    api.get('/teachers/stats')
+      .then((response) => {
+        if (active) setStats(response.data);
+      })
+      .catch((err) => {
+        console.error(err);
+        if (active) setError('Failed to fetch statistics');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (loading) return <div className="pt-32 p-8 text-center text-slate-300 font-bold">Loading dashboard...</div>;
   if (error) return <div className="pt-32 p-8 text-center text-rose-400 font-bold">{error}</div>;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, useCallback } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import api from '../api/axios';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContextInterface';
@@ -44,39 +44,41 @@ function StudentForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchStudent = useCallback(async () => {
-    try {
-      const res = await api.get(`/teachers/students/${id}`);
-      const s = res.data;
-      setFormData({
-        name: s.name ?? '',
-        roll_no: s.roll_no ?? '',
-        registration_no: s.registration_no ?? '',
-        department: s.department ?? teacherDept,
-        semester: s.semester != null ? String(s.semester) : '',
-        gender: s.gender ?? '',
-        dob: formatDateForInput(s.dob),
-        phone: s.phone ?? '',
-        email: s.email ?? '',
-        address: s.address ?? '',
-        guardian_name: s.guardian_name ?? '',
-        guardian_phone: s.guardian_phone ?? '',
-        blood_group: s.blood_group ?? '',
-        admission_year: s.admission_year != null ? String(s.admission_year) : '',
-        password: '',
-      });
-    } catch {
-      setError('Failed to fetch student details');
-    } finally {
-      setInitialLoading(false);
-    }
-  }, [id, teacherDept]);
-
   useEffect(() => {
-    if (isEditMode) {
-      fetchStudent();
-    }
-  }, [isEditMode, fetchStudent]);
+    if (!isEditMode) return;
+    let active = true;
+    api.get(`/teachers/students/${id}`)
+      .then((res) => {
+        if (!active) return;
+        const s = res.data;
+        setFormData({
+          name: s.name ?? '',
+          roll_no: s.roll_no ?? '',
+          registration_no: s.registration_no ?? '',
+          department: s.department ?? teacherDept,
+          semester: s.semester != null ? String(s.semester) : '',
+          gender: s.gender ?? '',
+          dob: formatDateForInput(s.dob),
+          phone: s.phone ?? '',
+          email: s.email ?? '',
+          address: s.address ?? '',
+          guardian_name: s.guardian_name ?? '',
+          guardian_phone: s.guardian_phone ?? '',
+          blood_group: s.blood_group ?? '',
+          admission_year: s.admission_year != null ? String(s.admission_year) : '',
+          password: '',
+        });
+      })
+      .catch(() => {
+        if (active) setError('Failed to fetch student details');
+      })
+      .finally(() => {
+        if (active) setInitialLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isEditMode, id, teacherDept]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });

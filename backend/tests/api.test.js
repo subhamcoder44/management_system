@@ -134,21 +134,103 @@ function createMockDb() {
       return [{ affectedRows: st ? 1 : 0 }];
     }
 
-    // Teacher stats
+    // Teacher stats & chatbot student search
+    if (s.startsWith('SELECT COUNT(*) as totalMatch FROM students')) {
+      let rows = [...state.students];
+      let pIdx = 0;
+      if (s.includes('department = ?')) {
+        const dept = params[pIdx++];
+        rows = rows.filter((st) => st.department === dept);
+      }
+      if (s.includes('semester = ?')) {
+        const sem = Number(params[pIdx++]);
+        rows = rows.filter((st) => st.semester === sem);
+      }
+      if (s.includes('UPPER(blood_group) = ?')) {
+        const bg = params[pIdx++];
+        rows = rows.filter((st) => (st.blood_group || '').toUpperCase() === bg);
+      }
+      if (s.includes('LOWER(gender) = ?')) {
+        const g = params[pIdx++];
+        rows = rows.filter((st) => (st.gender || '').toLowerCase() === g);
+      }
+      if (s.includes('LIKE ?')) {
+        const term = params[pIdx].replace(/%/g, '').toLowerCase();
+        rows = rows.filter(
+          (st) =>
+            st.name.toLowerCase().includes(term) ||
+            st.roll_no.toLowerCase().includes(term) ||
+            st.registration_no.toLowerCase().includes(term) ||
+            st.email.toLowerCase().includes(term) ||
+            (st.phone || '').toLowerCase().includes(term) ||
+            (st.guardian_name || '').toLowerCase().includes(term)
+        );
+      }
+      return [[{ totalMatch: rows.length }]];
+    }
     if (s.startsWith('SELECT COUNT(*) as total FROM students')) {
       let rows = [...state.students];
-      if (s.includes('WHERE department = ?')) {
-        rows = rows.filter((st) => st.department === params[0]);
-      } else if (s.includes('WHERE ') && params.length) {
-        if (s.includes('department = ?')) rows = rows.filter((st) => st.department === params[0]);
-        if (s.includes('LIKE ?')) {
-          const term = params[params.length - 1].replace(/%/g, '').toLowerCase();
-          rows = rows.filter(
-            (st) => st.name.toLowerCase().includes(term) || st.roll_no.toLowerCase().includes(term) || st.email.toLowerCase().includes(term)
-          );
-        }
+      let pIdx = 0;
+      if (s.includes('department = ?')) {
+        const dept = params[pIdx++];
+        rows = rows.filter((st) => st.department === dept);
+      }
+      if (s.includes('semester = ?')) {
+        const sem = Number(params[pIdx++]);
+        rows = rows.filter((st) => st.semester === sem);
+      }
+      if (s.includes('UPPER(blood_group) = ?')) {
+        const bg = params[pIdx++];
+        rows = rows.filter((st) => (st.blood_group || '').toUpperCase() === bg);
+      }
+      if (s.includes('LOWER(gender) = ?')) {
+        const g = params[pIdx++];
+        rows = rows.filter((st) => (st.gender || '').toLowerCase() === g);
+      }
+      if (s.includes('LIKE ?')) {
+        const term = params[pIdx].replace(/%/g, '').toLowerCase();
+        rows = rows.filter(
+          (st) =>
+            st.name.toLowerCase().includes(term) ||
+            st.roll_no.toLowerCase().includes(term) ||
+            st.email.toLowerCase().includes(term)
+        );
       }
       return [[{ total: rows.length }]];
+    }
+    if (s.includes('FROM students') && (s.includes('ORDER BY name ASC LIMIT 5') || s.includes('ORDER BY name ASC LIMIT 10'))) {
+      let rows = [...state.students];
+      let pIdx = 0;
+      if (s.includes('department = ?')) {
+        const dept = params[pIdx++];
+        rows = rows.filter((st) => st.department === dept);
+      }
+      if (s.includes('semester = ?')) {
+        const sem = Number(params[pIdx++]);
+        rows = rows.filter((st) => st.semester === sem);
+      }
+      if (s.includes('UPPER(blood_group) = ?')) {
+        const bg = params[pIdx++];
+        rows = rows.filter((st) => (st.blood_group || '').toUpperCase() === bg);
+      }
+      if (s.includes('LOWER(gender) = ?')) {
+        const g = params[pIdx++];
+        rows = rows.filter((st) => (st.gender || '').toLowerCase() === g);
+      }
+      if (s.includes('LIKE ?')) {
+        const term = params[pIdx].replace(/%/g, '').toLowerCase();
+        rows = rows.filter(
+          (st) =>
+            st.name.toLowerCase().includes(term) ||
+            st.roll_no.toLowerCase().includes(term) ||
+            st.registration_no.toLowerCase().includes(term) ||
+            st.email.toLowerCase().includes(term) ||
+            (st.phone || '').toLowerCase().includes(term) ||
+            (st.guardian_name || '').toLowerCase().includes(term)
+        );
+      }
+      const maxRows = s.includes('LIMIT 5') ? 5 : 10;
+      return [rows.sort((a, b) => a.name.localeCompare(b.name)).slice(0, maxRows)];
     }
     if (s.includes('SELECT department, COUNT(*) as count FROM students')) {
       let rows = [...state.students];
@@ -1059,6 +1141,88 @@ test('student results support PDF, CSV, and Excel (.xlsx) upload, templates, and
     const buf = Buffer.from(await exp.arrayBuffer());
     assert.ok(buf.toString('utf8').includes(sig) || buf.subarray(0, sig.length).toString() === sig);
   }
+});
+
+test('chatbot endpoint finds students by name/roll/semester/blood group/marks/attendance and restricts students to own data', async () => {
+  const teacherLogin = await apiJson('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identifier: 'admin@campus.edu', password: 'teacher123' }),
+  });
+  const tToken = teacherLogin.data.token;
+
+  // Add marks and attendance for student 1
+  await apiJson('/api/results', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ student_id: 1, semester: 4, marks_data: [{ subject_name: 'DBMS', marks: 90 }] }),
+  });
+  await apiJson('/api/attendance', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ date: '2026-11-28', attendance_data: [{ student_id: 1, status: 'Present' }] }),
+  });
+
+  // Search by roll / name
+  const q1 = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'Find details of Rahul' }),
+  });
+  assert.equal(q1.status, 200);
+  assert.equal(q1.data.students.length, 1);
+  assert.equal(q1.data.students[0].roll_no, 'CST001');
+
+  // Filter by blood group (B+ matches Rahul in CST, does NOT expose ECE Priya)
+  const q2 = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'blood group B+' }),
+  });
+  assert.equal(q2.status, 200);
+  assert.equal(q2.data.students.length, 1, JSON.stringify(q2.data));
+
+  // Cross-department student should NOT be returned to CST teacher
+  const qCross = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'Find Priya' }),
+  });
+  assert.equal(qCross.status, 200);
+  assert.equal(qCross.data.students.length, 0);
+
+  // Results query
+  const qRes = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'results of CST001' }),
+  });
+  assert.equal(qRes.status, 200);
+  assert.equal(qRes.data.students[0].results[0].subject_name, 'DBMS');
+
+  // Attendance query
+  const qAtt = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'attendance of CST001' }),
+  });
+  assert.equal(qAtt.status, 200);
+  assert.equal(qAtt.data.students[0].attendanceSummary.percentage, '100.00');
+
+  // Student user can only access own data
+  const sLogin = await apiJson('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identifier: 'CST001', password: 'student123' }),
+  });
+  const qStudent = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sLogin.data.token}` },
+    body: JSON.stringify({ message: 'Find Priya' }),
+  });
+  assert.equal(qStudent.status, 200);
+  assert.equal(qStudent.data.students.length, 1);
+  assert.equal(qStudent.data.students[0].roll_no, 'CST001');
 });
 
 

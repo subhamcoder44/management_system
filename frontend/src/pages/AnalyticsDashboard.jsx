@@ -17,7 +17,21 @@ function AnalyticsDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchAnalytics();
+    let active = true;
+    api.get('/analytics/summary')
+      .then((res) => {
+        if (active) setData(res.data);
+      })
+      .catch((err) => {
+        console.error('Error fetching analytics:', err);
+        if (active) setError(err.response?.data?.message || 'Failed to load analytics data.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const fetchAnalytics = async () => {

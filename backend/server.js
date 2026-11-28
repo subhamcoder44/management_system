@@ -10,6 +10,7 @@ const studentRoutes = require('./routes/students');
 const resultsRoutes = require('./routes/results');
 const analyticsRoutes = require('./routes/analytics');
 const attendanceRoutes = require('./routes/attendance');
+const chatbotRoutes = require('./routes/chatbot');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -42,6 +43,7 @@ app.use('/api/students', studentRoutes);
 app.use('/api/results', resultsRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/attendance', attendanceRoutes);
+app.use('/api/chatbot', chatbotRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));

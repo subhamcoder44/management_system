@@ -46,7 +46,8 @@ function EnterMarks() {
       }, 300);
       return () => clearTimeout(timer);
     } else {
-      setStudents([]);
+      const timer = setTimeout(() => setStudents([]), 0);
+      return () => clearTimeout(timer);
     }
   }, [searchTerm]);
 

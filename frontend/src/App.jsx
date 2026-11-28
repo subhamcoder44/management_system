@@ -5,6 +5,7 @@ import { AuthContext } from './context/AuthContextInterface';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Scene3DBackground from './components/Scene3DBackground';
+import StudentChatbot from './components/StudentChatbot';
 
 // Pages
 import StudentPortal from './pages/StudentPortal';
@@ -61,6 +62,7 @@ function AppInner() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      {token && <StudentChatbot />}
     </div>
   );
 }

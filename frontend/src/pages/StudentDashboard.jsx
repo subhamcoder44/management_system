@@ -13,24 +13,31 @@ function StudentDashboard() {
   const [activeTab, setActiveTab] = useState('profile');
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    api.get('/students/me')
+      .then((pRes) => {
+        if (!active) return;
+        setImgError(false);
+        setProfile(pRes.data);
+
+        api.get('/results/me')
+          .then((res) => { if (active) setResults(res.data); })
+          .catch((err) => console.error('Results fetch error:', err));
+        api.get('/attendance/me')
+          .then((res) => { if (active) setAttendance(res.data); })
+          .catch((err) => console.error('Attendance fetch error:', err));
+      })
+      .catch((err) => {
+        console.error('Dashboard fetch error:', err);
+        if (active) setError('Failed to load profile data. Please try again later.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
-
-  const fetchData = async () => {
-    try {
-      const pRes = await api.get('/students/me');
-      setImgError(false);
-      setProfile(pRes.data);
-
-      api.get('/results/me').then((res) => setResults(res.data)).catch((err) => console.error('Results fetch error:', err));
-      api.get('/attendance/me').then((res) => setAttendance(res.data)).catch((err) => console.error('Attendance fetch error:', err));
-    } catch (err) {
-      console.error('Dashboard fetch error:', err);
-      setError('Failed to load profile data. Please try again later.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleExport = async (format) => {
     try {

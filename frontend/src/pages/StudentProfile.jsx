@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, useCallback } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api, { BACKEND_URL } from '../api/axios';
 import { Download, Edit, ArrowLeft, Mail, Phone, MapPin, User, FileText } from 'lucide-react';
@@ -15,27 +15,28 @@ function StudentProfile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchProfile = useCallback(async () => {
-    try {
-      let res;
-      if (role === 'teacher') {
-        res = await api.get(`/teachers/students/${id}`);
-      } else {
-        res = await api.get('/students/me');
-      }
-      setImgError(false);
-      setStudent(res.data);
-    } catch (err) {
-      console.error(err);
-      setError('Failed to load profile data.');
-    } finally {
-      setLoading(false);
-    }
-  }, [id, role]);
-
   useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
+    let active = true;
+    const req = role === 'teacher'
+      ? api.get(`/teachers/students/${id}`)
+      : api.get('/students/me');
+    req
+      .then((res) => {
+        if (!active) return;
+        setImgError(false);
+        setStudent(res.data);
+      })
+      .catch((err) => {
+        console.error(err);
+        if (active) setError('Failed to load profile data.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id, role]);
 
   const handleExport = async (format) => {
     try {
