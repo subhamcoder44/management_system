@@ -121,13 +121,13 @@ function StudentForm() {
     }
   };
 
-  if (initialLoading) return <div className="pt-32 p-8 text-center text-slate-300 font-bold">Loading form...</div>;
+  if (initialLoading) return <div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading form...</div>;
 
   const fieldCls =
     'block w-full bg-slate-900/80 border border-white/15 rounded-2xl py-3 px-4 focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all font-bold text-white placeholder-slate-500 outline-none';
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-4xl mx-auto">
         <Tilt3DCard intensity={2} scale={1.003} className="rounded-[2.5rem]">
           <div className="glass-3d rounded-[2.5rem] px-6 sm:px-10 py-10">
@@ -298,7 +298,7 @@ function StudentForm() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-3d px-9 py-3.5 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 shadow-[0_10px_25px_rgba(99,102,241,0.4)] disabled:opacity-50 cursor-pointer"
+                  className="btn-3d px-9 py-3.5 rounded-2xl text-sm font-black text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? 'PROCESSING...' : isEditMode ? 'UPDATE STUDENT' : 'ENROLL STUDENT'}
                 </button>

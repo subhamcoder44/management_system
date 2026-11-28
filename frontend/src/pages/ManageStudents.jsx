@@ -160,7 +160,7 @@ function ManageStudents() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
@@ -169,7 +169,7 @@ function ManageStudents() {
             {teacherDept && (
               <p className="flex items-center gap-2 text-sm font-bold text-slate-400 mt-2 italic">
                 Managing:{' '}
-                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-3 py-0.5 rounded-full not-italic shadow-md shadow-indigo-500/30">
+                <span className="bg-indigo-600 text-white px-3 py-0.5 rounded-full not-italic shadow-md">
                   {teacherDept} Department
                 </span>
               </p>
@@ -179,7 +179,7 @@ function ManageStudents() {
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => navigate('/teacher/students/add')}
-              className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-[0_8px_22px_rgba(139,92,246,0.4)] cursor-pointer"
+              className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg cursor-pointer"
             >
               <UserPlus className="w-4 h-4 mr-2" /> Add Student
             </button>
@@ -191,8 +191,8 @@ function ManageStudents() {
               }}
               className={`btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                 showImportPanel
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_8px_22px_rgba(6,182,212,0.4)]'
-                  : 'glass-3d text-cyan-300 hover:bg-white/10'
+                  ? 'bg-cyan-600 text-white shadow-lg'
+                  : 'glass-3d text-cyan-300 hover:bg-slate-800'
               }`}
             >
               <Upload className="w-4 h-4 mr-2" /> Import Excel / PDF / CSV
@@ -325,7 +325,7 @@ function ManageStudents() {
                   <button
                     type="submit"
                     disabled={importing}
-                    className="btn-3d w-full px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest text-white bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-lg disabled:opacity-60 cursor-pointer"
+                    className="btn-3d w-full px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest text-white bg-cyan-600 hover:bg-cyan-500 shadow-lg disabled:opacity-60 cursor-pointer"
                   >
                     {importing ? 'Importing...' : 'Upload & Save'}
                   </button>
@@ -413,7 +413,7 @@ function ManageStudents() {
                                 alt=""
                               />
                             ) : (
-                              <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/30 flex items-center justify-center text-cyan-200 font-black text-lg border border-white/15">
+                              <div className="h-12 w-12 rounded-2xl bg-indigo-600/30 flex items-center justify-center text-cyan-200 font-black text-lg border border-indigo-400/30">
                                 {student.name.charAt(0).toUpperCase()}
                               </div>
                             )}

@@ -188,13 +188,13 @@ function EnterMarks() {
     'w-full px-4 py-3.5 bg-slate-900/80 border border-white/15 rounded-2xl text-sm font-bold text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 outline-none transition-all';
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-4xl mx-auto">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center text-slate-400 hover:text-cyan-300 font-bold mb-6 transition-colors group cursor-pointer"
+          className="flex items-center text-slate-400 hover:text-cyan-300 font-bold mb-6 transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" /> Back
+          <ArrowLeft className="w-4 h-4 mr-2" /> Back
         </button>
 
         <div className="mb-10">
@@ -226,7 +226,7 @@ function EnterMarks() {
                       onClick={() => setSelectedStudent(s)}
                       className={`w-full text-left p-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                         selectedStudent?.id === s.id
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-400/50 shadow-lg'
+                          ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg'
                           : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
                       }`}
                     >
@@ -239,7 +239,7 @@ function EnterMarks() {
 
             {selectedStudent && (
               <Tilt3DCard intensity={8} className="rounded-[2rem]">
-                <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-[2rem] p-6 text-white shadow-2xl border border-white/20">
+                <div className="bg-indigo-600 rounded-[2rem] p-6 text-white shadow-2xl border border-indigo-400/40">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center font-black text-xl">
                       {selectedStudent.name.charAt(0)}
@@ -342,7 +342,7 @@ function EnterMarks() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 shadow-[0_12px_25px_-5px_rgba(99,102,241,0.45)] disabled:opacity-60 uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg disabled:opacity-60 uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   {loading ? 'SUBMITTING...' : 'Submit & Calculate Results'}
@@ -417,7 +417,7 @@ function EnterMarks() {
                   <button
                     type="submit"
                     disabled={uploadLoading}
-                    className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg disabled:opacity-60 uppercase tracking-widest cursor-pointer"
+                    className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg disabled:opacity-60 uppercase tracking-widest cursor-pointer"
                   >
                     {uploadLoading ? 'Uploading...' : 'Upload Results File'}
                   </button>
@@ -462,7 +462,7 @@ function EnterMarks() {
                   <button
                     type="submit"
                     disabled={lookupLoading}
-                    className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg disabled:opacity-60 uppercase tracking-widest cursor-pointer"
+                    className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg disabled:opacity-60 uppercase tracking-widest cursor-pointer"
                   >
                     {lookupLoading ? 'Searching...' : 'Fetch Results'}
                   </button>

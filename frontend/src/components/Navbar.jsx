@@ -1,14 +1,19 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { AuthContext } from '../context/AuthContextInterface';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import { LogOut, User, LayoutDashboard, Users, GraduationCap, UserCheck, PieChart } from 'lucide-react';
+import {
+  LogOut, LayoutDashboard, Users, GraduationCap,
+  UserCheck, PieChart, Menu, X
+} from 'lucide-react';
 
 function Navbar() {
   const { user, role, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = () => {
+    setMobileOpen(false);
     logout();
     navigate('/');
   };
@@ -16,78 +21,133 @@ function Navbar() {
   const teacherNav = [
     { to: '/teacher/dashboard', label: 'Overview', icon: LayoutDashboard },
     { to: '/teacher/students', label: 'Students', icon: Users },
-    { to: '/teacher/marks', label: 'Marks', icon: GraduationCap },
+    { to: '/teacher/marks', label: 'Results', icon: GraduationCap },
     { to: '/teacher/attendance', label: 'Attendance', icon: UserCheck },
     { to: '/teacher/analytics', label: 'Analytics', icon: PieChart },
   ];
 
+  const userInitial = user?.name ? user.name.trim().charAt(0).toUpperCase() : 'U';
+
   return (
-    <nav className="fixed top-3 left-3 right-3 z-50 rounded-2xl glass-3d">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center gap-6">
+    <header className="sticky top-0 z-50 w-full bg-[#0b1120] border-b border-slate-800 shadow-md">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 gap-6">
+          {/* Left: Brand Lockup + Divider + Navigation */}
+          <div className="flex items-center gap-6 min-w-0 h-full">
             <Link
               to={role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard'}
-              className="group flex items-center gap-3 perspective-1000"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-3 flex-shrink-0"
             >
-              <div className="bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 p-2 rounded-xl shadow-[0_8px_20px_rgba(99,102,241,0.45)] transform group-hover:rotate-y-12 group-hover:scale-105 transition-all duration-300">
-                <div className="w-5 h-5 text-white flex items-center justify-center font-black text-xs italic">
-                  S
-                </div>
+              <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 text-cyan-400 flex items-center justify-center">
+                <GraduationCap className="w-5 h-5" />
               </div>
-              <span className="text-lg sm:text-xl font-black text-white tracking-tight">
-                Student <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400 italic">Portal</span>
-              </span>
+              <div className="leading-tight">
+                <span className="text-sm sm:text-base font-bold text-white tracking-tight block">
+                  Student Portal
+                </span>
+                <span className="hidden sm:block text-[10px] font-medium text-slate-400 tracking-wide">
+                  {role === 'teacher' ? `${user?.department || 'Faculty'} Administration` : 'Student Workspace'}
+                </span>
+              </div>
             </Link>
 
             {role === 'teacher' && (
-              <div className="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
-                {teacherNav.map((item) => {
-                  const Icon = item.icon;
-                  const active = location.pathname.startsWith(item.to);
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                        active
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/30'
-                          : 'text-slate-300 hover:text-white hover:bg-white/5'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
+              <>
+                <div className="hidden lg:block h-6 w-px bg-slate-800" />
+                <div className="hidden lg:flex items-center gap-1 h-full">
+                  {teacherNav.map((item) => {
+                    const Icon = item.icon;
+                    const active = location.pathname.startsWith(item.to);
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className={`inline-flex items-center gap-2 px-3.5 h-full border-b-2 text-xs font-semibold tracking-wide transition-colors ${
+                          active
+                            ? 'border-cyan-400 text-white'
+                            : 'border-transparent text-slate-400 hover:text-slate-100'
+                        }`}
+                      >
+                        <Icon className={`w-4 h-4 ${active ? 'text-cyan-400' : 'text-slate-500'}`} />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Right: User Account Cluster & Sign Out */}
+          <div className="flex items-center gap-3 flex-shrink-0">
             {user && (
               <>
-                <div className="hidden md:flex items-center px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full text-slate-200">
-                  <User className="w-3.5 h-3.5 mr-2 text-cyan-400" />
-                  <span className="text-xs font-bold tracking-wide uppercase">{user.name}</span>
-                  <span className="mx-2 text-white/20">|</span>
-                  <span className="text-[10px] bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 px-2 py-0.5 rounded-md font-black uppercase tracking-tight">
-                    {role}
-                  </span>
+                <div className="hidden md:flex items-center gap-2.5 pr-3 border-r border-slate-800">
+                  <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-cyan-400 flex items-center justify-center text-xs font-bold">
+                    {userInitial}
+                  </div>
+                  <div className="leading-tight text-left">
+                    <div className="text-xs font-semibold text-slate-100 max-w-[140px] truncate">
+                      {user.name}
+                    </div>
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                      {role}
+                    </div>
+                  </div>
                 </div>
+
                 <button
+                  type="button"
                   onClick={handleLogout}
-                  className="btn-3d inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 shadow-[0_6px_18px_rgba(244,63,94,0.35)] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-rose-600 border border-slate-700 hover:border-rose-500 transition-colors cursor-pointer"
+                  title="Sign Out"
                 >
-                  <LogOut className="w-3.5 h-3.5 mr-1.5" />
-                  Sign Out
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Sign Out</span>
                 </button>
+
+                {role === 'teacher' && (
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen((prev) => !prev)}
+                    className="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
+                    aria-label="Toggle navigation menu"
+                  >
+                    {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                  </button>
+                )}
               </>
             )}
           </div>
         </div>
-      </div>
-    </nav>
+
+        {/* Mobile / Tablet Navigation Drawer */}
+        {role === 'teacher' && mobileOpen && (
+          <div className="lg:hidden py-3 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {teacherNav.map((item) => {
+              const Icon = item.icon;
+              const active = location.pathname.startsWith(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                    active
+                      ? 'bg-slate-800 text-white border-cyan-500/60'
+                      : 'text-slate-300 hover:text-white bg-slate-900 border-slate-800'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${active ? 'text-cyan-400' : 'text-slate-400'}`} />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </nav>
+    </header>
   );
 }
 

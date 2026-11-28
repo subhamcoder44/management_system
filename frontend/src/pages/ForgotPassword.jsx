@@ -113,7 +113,7 @@ export default function ForgotPassword({ accountType = 'student' }) {
       <div className="w-full max-w-md relative z-10 animate-enter-3d">
         {/* Icon */}
         <div className="flex justify-center mb-8">
-          <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-5 rounded-[2rem] shadow-[0_15px_30px_-5px_rgba(79,70,229,0.45)] animate-float-3d">
+          <div className="bg-indigo-600 p-5 rounded-[2rem] shadow-xl animate-float-3d">
             <ShieldCheck className="w-10 h-10 text-white" />
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function ForgotPassword({ accountType = 'student' }) {
               <div
                 className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-black transition-all shadow-sm ${
                   step === s
-                    ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white scale-110 shadow-indigo-500/40'
+                    ? 'bg-indigo-600 text-white scale-110 shadow-lg'
                     : currentIdx > i
                       ? 'bg-emerald-500 text-white'
                       : 'bg-white/10 text-slate-400'
@@ -251,7 +251,7 @@ export default function ForgotPassword({ accountType = 'student' }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-3d w-full py-4 rounded-2xl text-xs font-black uppercase tracking-widest text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-[0_12px_25px_-5px_rgba(139,92,246,0.45)] disabled:opacity-60 cursor-pointer"
+                  className="btn-3d w-full py-4 rounded-2xl text-xs font-black uppercase tracking-widest text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? 'PROCESSING...' : 'INITIALIZE RECOVERY'}
                 </button>
@@ -338,7 +338,7 @@ export default function ForgotPassword({ accountType = 'student' }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-3d w-full py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:opacity-60"
+                  className="btn-3d w-full py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? 'Saving...' : 'Set New Password'}
                 </button>
@@ -355,7 +355,7 @@ export default function ForgotPassword({ accountType = 'student' }) {
                 </div>
                 <button
                   onClick={() => navigate(accountType === 'student' ? '/' : '/teacher/login')}
-                  className="btn-3d w-full py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] cursor-pointer"
+                  className="btn-3d w-full py-3.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg cursor-pointer"
                 >
                   Go to Login
                 </button>

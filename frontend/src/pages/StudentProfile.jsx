@@ -59,12 +59,12 @@ function StudentProfile() {
     }
   };
 
-  if (loading) return <div className="pt-32 p-8 text-center text-slate-300 font-bold">Loading profile...</div>;
-  if (error) return <div className="pt-32 p-8 text-center text-rose-400 font-bold">{error}</div>;
+  if (loading) return <div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading profile...</div>;
+  if (error) return <div className="pt-16 p-8 text-center text-rose-400 font-bold">{error}</div>;
   if (!student) return null;
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-4xl mx-auto">
         {/* Header & Actions */}
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-6">
@@ -103,7 +103,7 @@ function StudentProfile() {
               </button>
               <button
                 onClick={() => navigate(`/teacher/students/edit/${student.id}`)}
-                className="btn-3d inline-flex items-center px-6 py-3 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-[0_8px_20px_rgba(139,92,246,0.4)] cursor-pointer"
+                className="btn-3d inline-flex items-center px-6 py-3 rounded-2xl text-sm font-black text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg cursor-pointer"
               >
                 <Edit className="w-4 h-4 mr-2" />
                 Edit Record
@@ -115,19 +115,17 @@ function StudentProfile() {
         <Tilt3DCard intensity={3} scale={1.005} className="rounded-[2.5rem]">
           <div className="glass-3d rounded-[2.5rem] overflow-hidden">
             {/* Profile Header Card */}
-            <div className="px-8 py-10 sm:px-10 bg-gradient-to-br from-indigo-600/85 via-purple-600/85 to-cyan-600/75 flex flex-col sm:flex-row items-center sm:items-start gap-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
-
+            <div className="px-8 py-10 sm:px-10 bg-indigo-700 border-b border-indigo-600 flex flex-col sm:flex-row items-center sm:items-start gap-8 relative overflow-hidden">
               <div className="flex-shrink-0 relative z-10">
                 {student.photo && !imgError ? (
                   <img
-                    className="h-36 w-36 rounded-3xl object-cover border-4 border-white/30 shadow-2xl transform rotate-3 hover:rotate-0 transition-all"
+                    className="h-36 w-36 rounded-3xl object-cover border-4 border-white/30 shadow-2xl"
                     src={`${BACKEND_URL}/uploads/${student.photo}`}
                     alt={student.name}
                     onError={() => setImgError(true)}
                   />
                 ) : (
-                  <div className="h-36 w-36 rounded-3xl bg-white/15 backdrop-blur-md flex items-center justify-center text-5xl text-white font-black border-2 border-white/30 shadow-2xl transform -rotate-2 hover:rotate-0 transition-transform">
+                  <div className="h-36 w-36 rounded-3xl bg-white/15 backdrop-blur-md flex items-center justify-center text-5xl text-white font-black border-2 border-white/30 shadow-2xl">
                     {student.name.charAt(0).toUpperCase()}
                   </div>
                 )}

@@ -80,7 +80,7 @@ function AnalyticsDashboard() {
   );
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
           <div>
@@ -114,7 +114,7 @@ function AnalyticsDashboard() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           <Tilt3DCard intensity={3} scale={1.006} className="rounded-[2.25rem]">
-            <div className="glass-3d p-8 rounded-[2.25rem]">
+            <div className="glass-holo p-8 rounded-[2.25rem]">
               <h3 className="text-lg font-black text-white mb-8 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 bg-indigo-400 rounded-full shadow-[0_0_10px_rgba(129,140,248,0.8)]" />
                 Department-wise Students
@@ -139,11 +139,11 @@ function AnalyticsDashboard() {
                       contentStyle={{
                         backgroundColor: '#0f172a',
                         borderRadius: '1rem',
-                        border: '1px solid rgba(255,255,255,0.12)',
+                        border: '1px solid #334155',
                         color: '#f8fafc',
                       }}
                     />
-                    <Bar dataKey="value" radius={[8, 8, 0, 0]}>
+                    <Bar dataKey="value" radius={[10, 10, 0, 0]}>
                       {data.departments.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}
@@ -155,7 +155,7 @@ function AnalyticsDashboard() {
           </Tilt3DCard>
 
           <Tilt3DCard intensity={3} scale={1.006} className="rounded-[2.25rem]">
-            <div className="glass-3d p-8 rounded-[2.25rem]">
+            <div className="glass-holo p-8 rounded-[2.25rem]">
               <h3 className="text-lg font-black text-white mb-8 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 bg-cyan-400 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
                 Semester Distribution
@@ -209,8 +209,7 @@ function AnalyticsDashboard() {
           </div>
 
           <Tilt3DCard intensity={4} className="md:col-span-2 rounded-[2rem]">
-            <div className="bg-gradient-to-br from-indigo-600/80 via-purple-700/80 to-cyan-700/70 backdrop-blur-xl border border-white/20 p-8 rounded-[2rem] shadow-2xl text-white relative overflow-hidden h-full">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl" />
+            <div className="bg-indigo-700 border border-indigo-500 p-8 rounded-[2rem] shadow-2xl text-white relative overflow-hidden h-full">
               <h3 className="text-xl font-black mb-4 relative z-10">Data Insights</h3>
               <p className="text-indigo-100 font-medium mb-6 relative z-10 leading-relaxed">
                 The current enrollment shows high engagement in {data.departments[0]?.name || 'various'} departments.

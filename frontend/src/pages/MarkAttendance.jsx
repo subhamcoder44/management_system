@@ -72,12 +72,12 @@ function MarkAttendance() {
     'w-full bg-slate-900/80 border border-white/15 rounded-xl px-4 py-3 text-sm font-bold text-white focus:ring-2 focus:ring-cyan-500/40 outline-none';
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <button
             onClick={() => navigate('/teacher/dashboard')}
-            className="flex items-center text-cyan-400 font-bold mb-4 hover:gap-2 transition-all cursor-pointer"
+            className="flex items-center text-cyan-400 hover:text-cyan-300 font-bold mb-4 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Dashboard
@@ -137,7 +137,7 @@ function MarkAttendance() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-3d bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-xl py-3 px-4 font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="btn-3d bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl py-3 px-4 font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                 Fetch Students
@@ -209,7 +209,7 @@ function MarkAttendance() {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="btn-3d bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl py-3 px-8 font-black text-sm flex items-center gap-2 shadow-xl shadow-indigo-500/30 cursor-pointer"
+                className="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl py-3 px-8 font-black text-sm flex items-center gap-2 shadow-xl cursor-pointer"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 Save Attendance

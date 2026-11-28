@@ -30,18 +30,22 @@ export default function TeacherLogin() {
   // ── Access Code Gate Screen ─────────────────────────────────────────────
   if (!unlocked) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
+      <div className="h-dvh overflow-hidden flex items-center justify-center px-4 py-4 relative">
         <div className="w-full max-w-sm relative z-10 animate-enter-3d">
-          <Tilt3DCard intensity={9} className="rounded-[2.5rem]">
-            <div className="glass-3d p-9 rounded-[2.5rem]">
+          <Tilt3DCard className="rounded-[2.25rem]">
+            <div className="glass-holo p-8 rounded-[2.25rem] relative overflow-hidden">
+              <div className="absolute inset-x-12 top-0 h-[2px] bg-indigo-400/80" />
               <div className="flex justify-center mb-7">
-                <div className="bg-gradient-to-br from-indigo-500 via-purple-600 to-fuchsia-600 p-5 rounded-3xl shadow-[0_14px_30px_rgba(139,92,246,0.45)] animate-float-3d">
-                  <ShieldCheck className="w-10 h-10 text-white" />
+                <div className="relative">
+                  <div className="absolute -inset-3 rounded-full border border-indigo-400/35 animate-ping opacity-30" />
+                  <div className="bg-indigo-600 p-5 rounded-3xl shadow-[0_14px_34px_rgba(79,70,229,0.5)] border border-indigo-400/40 animate-float-3d relative z-10">
+                    <ShieldCheck className="w-10 h-10 text-white" />
+                  </div>
                 </div>
               </div>
 
               <h1 className="text-center text-3xl font-black text-white mb-1.5 tracking-tight">
-                Staff Entrance
+                Staff <span className="text-indigo-400">Entrance</span>
               </h1>
               <p className="text-center text-xs text-slate-400 mb-8 font-bold uppercase tracking-widest">
                 Student Management System
@@ -60,12 +64,12 @@ export default function TeacherLogin() {
                       placeholder="••••••••••••"
                       autoComplete="off"
                       required
-                      className="w-full bg-slate-900/80 text-white placeholder-slate-500 border border-white/15 rounded-2xl py-4 px-5 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-400 transition-all font-mono tracking-[0.25em] text-center"
+                      className="w-full bg-slate-950/80 text-white placeholder-slate-500 border border-slate-700 rounded-2xl py-4 px-5 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-400 transition-all font-mono tracking-[0.25em] text-center"
                     />
                     <button
                       type="button"
                       onClick={() => setShowCode(!showCode)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-300 transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
                     >
                       {showCode ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>
@@ -81,7 +85,7 @@ export default function TeacherLogin() {
 
                 <button
                   type="submit"
-                  className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 shadow-[0_12px_28px_rgba(139,92,246,0.45)] uppercase tracking-widest cursor-pointer"
+                  className="btn-3d w-full py-4 rounded-2xl text-xs font-black text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg border border-indigo-400/40 uppercase tracking-widest cursor-pointer"
                 >
                   Verify Identity
                 </button>
@@ -104,62 +108,64 @@ export default function TeacherLogin() {
 
   // ── Teacher Login / Register (shown only after code verified) ─────────────
   return (
-    <div className="min-h-screen flex flex-col relative">
+    <div className="h-dvh overflow-hidden flex flex-col relative">
       {/* Header */}
-      <div className="fixed top-3 left-3 right-3 z-50 rounded-2xl glass-3d py-3.5 px-6 flex items-center gap-4">
-        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl p-2.5 shadow-[0_8px_20px_rgba(99,102,241,0.4)]">
-          <BookOpen className="w-5 h-5" />
+      <header className="w-full bg-[#0b1120] border-b border-slate-800 shadow-md flex-shrink-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center gap-3.5">
+          <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 text-indigo-400 flex items-center justify-center">
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <div className="leading-tight">
+            <span className="font-bold text-white text-sm sm:text-base tracking-tight block">
+              Teacher Portal
+            </span>
+            <span className="text-[10px] font-medium text-slate-400 tracking-wide block">
+              Faculty Administration
+            </span>
+          </div>
+          <div className="ml-auto flex items-center gap-3">
+            <span className="hidden sm:flex items-center gap-1.5 text-[10px] text-emerald-400 bg-slate-900 border border-slate-700 px-3 py-1 rounded-md font-semibold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5" /> Verified Staff
+            </span>
+            <Link
+              to="/"
+              className="text-xs font-semibold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-1.5 rounded-lg transition-colors"
+            >
+              Student Portal
+            </Link>
+          </div>
         </div>
-        <div>
-          <span className="font-black text-white text-lg tracking-tight block leading-none">
-            Teacher Portal
-          </span>
-          <span className="text-[10px] font-black text-indigo-300/75 uppercase tracking-widest mt-1 block">
-            Academic Documentation
-          </span>
-        </div>
-        <div className="ml-auto flex items-center gap-3">
-          <span className="hidden sm:flex items-center gap-2 text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3.5 py-1.5 rounded-full font-black uppercase tracking-widest">
-            <ShieldCheck className="w-3.5 h-3.5" /> Verified Staff
-          </span>
-          <Link
-            to="/"
-            className="text-xs font-bold text-slate-300 hover:text-white px-3 py-1.5 rounded-xl bg-white/5 border border-white/10"
-          >
-            Student Portal
-          </Link>
-        </div>
-      </div>
+      </header>
 
-      <div className="relative flex-1 flex flex-col justify-center pt-28 pb-16 sm:px-6 lg:px-8">
+      <div className="relative flex-1 flex flex-col justify-center py-4 sm:px-6 lg:px-8 min-h-0 overflow-hidden">
         <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md px-4 animate-enter-3d">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tighter drop-shadow-[0_6px_24px_rgba(139,92,246,0.35)]">
+          <div className="text-center mb-4">
+            <h2 className="text-3xl sm:text-4xl font-black text-white mb-1 tracking-tighter">
               {tab === 'login' ? 'Welcome Back' : 'Create Profile'}
             </h2>
-            <p className="text-xs font-black text-indigo-300/75 uppercase tracking-[0.25em]">
+            <p className="text-[10px] font-black text-indigo-300 uppercase tracking-[0.25em]">
               Student Management System
             </p>
           </div>
 
           {/* Tabs */}
-          <div className="flex rounded-2xl glass-3d p-1.5 mb-8">
+          <div className="flex rounded-2xl glass-3d p-1 mb-4">
             <button
               onClick={() => setTab('login')}
-              className={`flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all cursor-pointer ${
+              className={`flex-1 py-2 text-xs font-black uppercase tracking-widest rounded-xl transition-colors cursor-pointer ${
                 tab === 'login'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 shadow-[0_8px_20px_rgba(99,102,241,0.4)] text-white'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-indigo-600 shadow-lg text-white'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
               }`}
             >
               Sign In
             </button>
             <button
               onClick={() => setTab('register')}
-              className={`flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all cursor-pointer ${
+              className={`flex-1 py-2 text-xs font-black uppercase tracking-widest rounded-xl transition-colors cursor-pointer ${
                 tab === 'register'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 shadow-[0_8px_20px_rgba(99,102,241,0.4)] text-white'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-indigo-600 shadow-lg text-white'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
               }`}
             >
               Join Staff
@@ -177,6 +183,7 @@ export default function TeacherLogin() {
 function TeacherLoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const { login } = useContext(AuthContext);
@@ -201,7 +208,8 @@ function TeacherLoginForm() {
 
   return (
     <Tilt3DCard intensity={6} className="rounded-[2.25rem]">
-      <div className="glass-3d py-9 px-8 rounded-[2.25rem]">
+      <div className="glass-holo py-9 px-8 rounded-[2.25rem] relative overflow-hidden">
+        <div className="absolute inset-x-10 top-0 h-[2px] bg-indigo-400/75" />
         {error && (
           <div className="mb-6 bg-rose-500/15 border border-rose-400/30 p-4 rounded-2xl text-rose-300 text-xs font-black flex items-center gap-3">
             <div className="w-1 h-5 bg-rose-500 rounded-full" />
@@ -215,7 +223,7 @@ function TeacherLoginForm() {
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Mail className="h-5 w-5 text-slate-500" />
+                <Mail className="h-5 w-5 text-indigo-400/75" />
               </div>
               <input
                 type="email"
@@ -223,7 +231,7 @@ function TeacherLoginForm() {
                 placeholder="teacher@campus.edu"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="block w-full pl-12 pr-4 py-3.5 bg-slate-900/80 border border-white/15 rounded-2xl text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 transition-all font-bold outline-none"
+                className="block w-full pl-12 pr-4 py-3.5 bg-slate-950/80 border border-white/15 rounded-2xl text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 transition-all font-bold outline-none"
               />
             </div>
           </div>
@@ -233,22 +241,29 @@ function TeacherLoginForm() {
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Lock className="h-5 w-5 text-slate-500" />
+                <Lock className="h-5 w-5 text-indigo-400/75" />
               </div>
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 required
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="block w-full pl-12 pr-4 py-3.5 bg-slate-900/80 border border-white/15 rounded-2xl text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 transition-all font-bold outline-none"
+                className="block w-full pl-12 pr-12 py-3.5 bg-slate-950/80 border border-white/15 rounded-2xl text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 transition-all font-bold outline-none"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="btn-3d w-full py-4 px-4 rounded-2xl text-xs font-black uppercase tracking-widest text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 shadow-[0_12px_28px_rgba(139,92,246,0.4)] disabled:opacity-60 cursor-pointer"
+            className="btn-3d w-full py-4 px-4 rounded-2xl text-xs font-black uppercase tracking-widest text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg border border-indigo-400/40 disabled:opacity-60 cursor-pointer"
           >
             {loading ? 'AUTHENTICATING...' : 'ACCESS PORTAL'}
           </button>
@@ -305,71 +320,72 @@ function TeacherRegisterForm() {
   };
 
   const inpClass =
-    'block w-full bg-slate-900/80 border border-white/15 rounded-xl py-2.5 px-4 text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 sm:text-sm transition-all outline-none';
+    'block w-full bg-slate-900/90 border border-slate-700 rounded-xl py-2 px-3 text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 text-xs sm:text-sm transition-all outline-none';
 
   return (
-    <Tilt3DCard intensity={4} className="rounded-[2rem]">
-      <div className="glass-3d py-8 px-8 rounded-[2rem]">
+    <Tilt3DCard className="rounded-[2rem]">
+      <div className="glass-3d py-5 px-6 sm:px-7 rounded-[2rem]">
         {error && (
-          <div className="mb-5 bg-rose-500/15 border border-rose-400/30 p-3 rounded-xl text-rose-300 text-xs font-bold">
+          <div className="mb-3 bg-rose-500/15 border border-rose-400/30 p-2.5 rounded-xl text-rose-300 text-xs font-bold">
             {error}
           </div>
         )}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5">Full Name *</label>
-            <input
-              type="text"
-              name="name"
-              required
-              placeholder="Dr. Priya Sharma"
-              value={form.name}
-              onChange={handleChange}
-              className={inpClass}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5">Department *</label>
-            <select
-              name="department"
-              required
-              value={form.department}
-              onChange={handleChange}
-              className={inpClass}
-            >
-              <option value="">Select your department</option>
-              {DEPARTMENTS.map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
-            <p className="text-[10px] text-slate-400 mt-1 font-medium pl-1 italic">
-              Authorized managed department access only.
-            </p>
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5">Email *</label>
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="teacher@campus.edu"
-              value={form.email}
-              onChange={handleChange}
-              className={inpClass}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5">Subject (optional)</label>
-            <input
-              type="text"
-              name="subject"
-              placeholder="e.g. Mathematics"
-              value={form.subject}
-              onChange={handleChange}
-              className={inpClass}
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-4 pt-1">
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1.5">Password *</label>
+              <label className="block text-[10px] font-black text-slate-300 uppercase tracking-wider mb-1">Full Name *</label>
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder="Dr. Priya Sharma"
+                value={form.name}
+                onChange={handleChange}
+                className={inpClass}
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-black text-slate-300 uppercase tracking-wider mb-1">Department *</label>
+              <select
+                name="department"
+                required
+                value={form.department}
+                onChange={handleChange}
+                className={inpClass}
+              >
+                <option value="">Select dept</option>
+                {DEPARTMENTS.map((d) => <option key={d} value={d}>{d}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[10px] font-black text-slate-300 uppercase tracking-wider mb-1">Email *</label>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="teacher@campus.edu"
+                value={form.email}
+                onChange={handleChange}
+                className={inpClass}
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-black text-slate-300 uppercase tracking-wider mb-1">Subject (opt)</label>
+              <input
+                type="text"
+                name="subject"
+                placeholder="e.g. Mathematics"
+                value={form.subject}
+                onChange={handleChange}
+                className={inpClass}
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[10px] font-black text-slate-300 uppercase tracking-wider mb-1">Password *</label>
               <input
                 type="password"
                 name="password"
@@ -381,7 +397,7 @@ function TeacherRegisterForm() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1.5">Confirm *</label>
+              <label className="block text-[10px] font-black text-slate-300 uppercase tracking-wider mb-1">Confirm *</label>
               <input
                 type="password"
                 name="confirmPassword"
@@ -396,7 +412,7 @@ function TeacherRegisterForm() {
           <button
             type="submit"
             disabled={loading}
-            className="btn-3d w-full mt-4 py-3.5 px-4 rounded-xl text-xs font-black uppercase tracking-widest text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-[0_8px_22px_rgba(139,92,246,0.4)] disabled:opacity-60 cursor-pointer"
+            className="btn-3d w-full mt-2 py-3 px-4 rounded-xl text-xs font-black uppercase tracking-widest text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg disabled:opacity-60 cursor-pointer"
           >
             {loading ? 'Creating Account...' : 'Create Teacher Account'}
           </button>

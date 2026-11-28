@@ -93,19 +93,21 @@ function StudentChatbot() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
       {open && (
-        <div className="mb-4 w-[calc(100vw-2.5rem)] sm:w-[410px] h-[540px] max-h-[78vh] rounded-[2rem] glass-3d border border-cyan-400/25 shadow-[0_24px_70px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden animate-enter-3d">
+        <div className="mb-4 w-[calc(100vw-2.5rem)] sm:w-[415px] h-[545px] max-h-[78vh] rounded-[2rem] glass-holo border border-cyan-500/35 shadow-[0_28px_80px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden animate-enter-3d">
           {/* Chat Header */}
-          <div className="px-5 py-4 bg-gradient-to-r from-indigo-600/80 via-purple-600/80 to-cyan-600/75 border-b border-white/15 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shadow-lg">
+          <div className="px-5 py-4 bg-indigo-600 border-b border-indigo-500/50 flex items-center justify-between relative overflow-hidden">
+            <div className="flex items-center gap-3 relative z-10">
+              <div className="relative w-10 h-10 rounded-2xl bg-indigo-500 border border-indigo-400 flex items-center justify-center shadow-md">
                 <Bot className="w-5 h-5 text-white" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-indigo-800" />
               </div>
               <div>
                 <div className="text-sm font-black text-white flex items-center gap-1.5">
                   Student Finder AI
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
+                  <Sparkles className="w-3.5 h-3.5 text-cyan-200 animate-pulse" />
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-indigo-100/85">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-indigo-100 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
                   {role === 'teacher' ? `${user?.department || 'Staff'} Assistant` : 'Student Assistant'}
                 </div>
               </div>
@@ -137,8 +139,8 @@ function StudentChatbot() {
                 <div
                   className={`max-w-[88%] px-4 py-2.5 rounded-2xl text-xs font-medium leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold rounded-br-sm shadow-md'
-                      : 'bg-white/10 border border-white/10 text-slate-100 rounded-bl-sm'
+                      ? 'bg-indigo-600 text-white font-bold rounded-br-sm shadow-md'
+                      : 'bg-slate-800 border border-slate-700 text-slate-100 rounded-bl-sm'
                   }`}
                 >
                   {msg.text}
@@ -150,7 +152,7 @@ function StudentChatbot() {
                     {msg.students.map((st) => (
                       <div
                         key={st.id}
-                        className="p-3.5 rounded-2xl bg-slate-900/85 border border-white/15 hover:border-cyan-400/40 transition-all space-y-2.5"
+                        className="p-3.5 rounded-2xl bg-slate-900 border border-slate-700 hover:border-cyan-400/50 transition-all space-y-2.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -158,10 +160,10 @@ function StudentChatbot() {
                               <img
                                 src={`${BACKEND_URL}/uploads/${st.photo}`}
                                 alt={st.name}
-                                className="w-10 h-10 rounded-xl object-cover border border-white/20 flex-shrink-0"
+                                className="w-10 h-10 rounded-xl object-cover border border-slate-700 flex-shrink-0"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/35 to-cyan-500/35 border border-white/15 flex items-center justify-center text-cyan-200 font-black text-sm flex-shrink-0">
+                              <div className="w-10 h-10 rounded-xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-cyan-200 font-black text-sm flex-shrink-0">
                                 {st.name.charAt(0).toUpperCase()}
                               </div>
                             )}
@@ -276,8 +278,13 @@ function StudentChatbot() {
 
             {sending && (
               <div className="flex items-start">
-                <div className="px-4 py-2 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold text-cyan-300 animate-pulse">
-                  Searching records...
+                <div className="px-4 py-2.5 rounded-2xl bg-white/10 border border-cyan-400/25 text-xs font-bold text-cyan-200 flex items-center gap-2">
+                  <span>Searching records</span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 typing-dot" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 typing-dot" style={{ animationDelay: '0.18s' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 typing-dot" style={{ animationDelay: '0.36s' }} />
+                  </span>
                 </div>
               </div>
             )}
@@ -285,18 +292,18 @@ function StudentChatbot() {
           </div>
 
           {/* Input Bar */}
-          <form onSubmit={handleSubmit} className="p-3 border-t border-white/10 bg-slate-950/60 flex items-center gap-2">
+          <form onSubmit={handleSubmit} className="p-3 border-t border-white/10 bg-slate-950/70 flex items-center gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={role === 'teacher' ? 'Name, roll no, sem 4, O+, marks...' : 'Ask about profile, results...'}
-              className="flex-1 bg-slate-900/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500/40 outline-none"
+              className="flex-1 bg-slate-900/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400/60 outline-none"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="btn-3d p-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg disabled:opacity-45 cursor-pointer"
+              className="btn-3d p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg disabled:opacity-45 cursor-pointer"
               title="Send"
             >
               <Send className="w-4 h-4" />
@@ -309,7 +316,7 @@ function StudentChatbot() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="btn-3d group relative flex items-center gap-2.5 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 text-white shadow-[0_14px_34px_rgba(6,182,212,0.45)] border border-white/25 cursor-pointer"
+        className="btn-3d group relative flex items-center gap-2.5 px-4 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_12px_32px_rgba(79,70,229,0.5)] border border-indigo-400/50 cursor-pointer"
         title="Student Finder Chatbot"
       >
         <div className="relative">
@@ -319,7 +326,7 @@ function StudentChatbot() {
           )}
         </div>
         <span className="text-xs font-black uppercase tracking-wider hidden sm:inline">
-          {open ? 'Close Chat' : 'Student Bot'}
+          {open ? 'Close Chat' : 'Student AI'}
         </span>
       </button>
     </div>

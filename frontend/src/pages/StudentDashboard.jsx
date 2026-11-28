@@ -71,32 +71,32 @@ function StudentDashboard() {
     }
   };
 
-  if (loading) return <div className="pt-32 p-8 text-center text-slate-300 font-bold">Loading your profile...</div>;
-  if (error) return <div className="pt-32 p-8 text-center text-rose-400 font-bold">{error}</div>;
+  if (loading) return <div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading your profile...</div>;
+  if (error) return <div className="pt-16 p-8 text-center text-rose-400 font-bold">{error}</div>;
   if (!profile) return null;
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8 flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="text-center sm:text-left">
             <h1 className="text-4xl font-black text-white tracking-tight">
-              Welcome, {profile.name.split(' ')[0]}!
+              Welcome, <span className="text-cyan-400">{profile.name.split(' ')[0]}!</span>
             </h1>
             <p className="text-slate-400 font-medium italic mt-1">
-              Here is your digital student profile.
+              Here is your digital student profile & academic pass.
             </p>
           </div>
           <div className="flex gap-3">
             <button
               onClick={() => handleExport('pdf')}
-              className="btn-3d inline-flex items-center px-4 py-2.5 glass-3d text-rose-400 rounded-xl text-xs font-black hover:bg-white/10 cursor-pointer"
+              className="btn-3d inline-flex items-center px-4 py-2.5 bg-slate-800 border border-slate-700 text-rose-300 rounded-xl text-xs font-black hover:bg-slate-700 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 mr-2" /> PDF
             </button>
             <button
               onClick={() => handleExport('excel')}
-              className="btn-3d inline-flex items-center px-4 py-2.5 glass-3d text-emerald-400 rounded-xl text-xs font-black hover:bg-white/10 cursor-pointer"
+              className="btn-3d inline-flex items-center px-4 py-2.5 bg-slate-800 border border-slate-700 text-emerald-300 rounded-xl text-xs font-black hover:bg-slate-700 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 mr-2" /> EXCEL
             </button>
@@ -104,14 +104,14 @@ function StudentDashboard() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex rounded-2xl glass-3d p-1.5 mb-8 max-w-xs mx-auto sm:mx-0">
+        <div className="flex rounded-2xl glass-holo p-1.5 mb-8 max-w-xs mx-auto sm:mx-0">
           {['profile', 'results', 'attendance'].map((t) => (
             <button
               key={t}
               onClick={() => setActiveTab(t)}
               className={`flex-1 py-2.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all cursor-pointer ${
                 activeTab === t
-                  ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-lg text-white'
+                  ? 'bg-cyan-600 shadow-lg text-white'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -121,40 +121,52 @@ function StudentDashboard() {
         </div>
 
         <Tilt3DCard intensity={3} scale={1.005} className="rounded-[2.5rem]">
-          <div className="glass-3d rounded-[2.5rem] overflow-hidden">
+          <div className="glass-holo rounded-[2.5rem] overflow-hidden">
             {/* Profile Header Card */}
-            <div className="px-8 py-10 sm:px-10 bg-gradient-to-br from-cyan-600/80 via-indigo-600/85 to-purple-700/85 flex flex-col sm:flex-row items-center sm:items-start gap-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
-
+            <div className="px-8 py-10 sm:px-10 bg-indigo-700 border-b border-indigo-600 flex flex-col sm:flex-row items-center sm:items-start gap-8 relative overflow-hidden">
               <div className="flex-shrink-0 relative z-10">
-                {profile.photo && !imgError ? (
-                  <img
-                    className="h-36 w-36 rounded-3xl object-cover border-4 border-white/30 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform"
-                    src={`${BACKEND_URL}/uploads/${profile.photo}`}
-                    alt={profile.name}
-                    onError={() => setImgError(true)}
-                  />
-                ) : (
-                  <div className="h-36 w-36 rounded-3xl bg-white/15 backdrop-blur-md flex items-center justify-center text-5xl text-white font-black border-2 border-white/30 shadow-2xl transform -rotate-2 hover:rotate-0 transition-transform">
-                    {profile.name.charAt(0).toUpperCase()}
-                  </div>
-                )}
+                <div className="p-1 rounded-[1.7rem] bg-cyan-400 shadow-2xl">
+                  {profile.photo && !imgError ? (
+                    <img
+                      className="h-36 w-36 rounded-3xl object-cover"
+                      src={`${BACKEND_URL}/uploads/${profile.photo}`}
+                      alt={profile.name}
+                      onError={() => setImgError(true)}
+                    />
+                  ) : (
+                    <div className="h-36 w-36 rounded-3xl bg-slate-950/40 backdrop-blur-md flex items-center justify-center text-5xl text-white font-black">
+                      {profile.name.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                </div>
               </div>
-              <div className="text-center sm:text-left relative z-10 pt-2">
+              <div className="text-center sm:text-left relative z-10 pt-2 flex-1">
                 <h2 className="text-4xl font-black text-white tracking-tight">{profile.name}</h2>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-white mt-3 border border-white/20">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-white mt-3 border border-white/25">
                   {profile.department} <span className="opacity-40">•</span> Semester {profile.semester}
                 </div>
 
                 <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-3 text-xs font-bold text-indigo-50">
-                  <div className="flex items-center bg-black/25 px-3.5 py-2 rounded-xl border border-white/10">
+                  <div className="flex items-center bg-black/30 px-3.5 py-2 rounded-xl border border-white/15 font-mono">
                     <FileText className="w-3.5 h-3.5 mr-2 opacity-75" />
                     <span>ROLL: <span className="text-white ml-1">{profile.roll_no}</span></span>
                   </div>
-                  <div className="flex items-center bg-black/25 px-3.5 py-2 rounded-xl border border-white/10">
+                  <div className="flex items-center bg-black/30 px-3.5 py-2 rounded-xl border border-white/15 font-mono">
                     <FileText className="w-3.5 h-3.5 mr-2 opacity-75" />
                     <span>REG: <span className="text-white ml-1">{profile.registration_no}</span></span>
                   </div>
+                  {attendance?.summary?.total > 0 && (
+                    <div className="flex items-center bg-emerald-500/20 px-3.5 py-2 rounded-xl border border-emerald-300/30 text-emerald-100">
+                      <UserCheck className="w-3.5 h-3.5 mr-1.5" />
+                      <span>Attendance: <span className="text-white font-black ml-1">{attendance.summary.percentage}%</span></span>
+                    </div>
+                  )}
+                  {results.length > 0 && (
+                    <div className="flex items-center bg-cyan-500/20 px-3.5 py-2 rounded-xl border border-cyan-300/30 text-cyan-100">
+                      <GraduationCap className="w-3.5 h-3.5 mr-1.5" />
+                      <span>Subjects: <span className="text-white font-black ml-1">{results.length}</span></span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
