@@ -13,8 +13,8 @@ function getInitialMessage(role, user) {
     return {
       id: 'welcome',
       sender: 'bot',
-      text: `Hi ${firstName}! Ask me for your profile, exam results, or attendance summary.`,
-      suggestions: ['My profile', 'My results', 'My attendance'],
+      text: `Hi ${firstName}! Ask me anything — your profile, marks, percentage, attendance, grading scale, exports, calculator, or CS topics.`,
+      suggestions: ['My percentage', 'My attendance', 'Grading scale', 'What is DBMS?'],
       students: [],
     };
   }
@@ -22,8 +22,8 @@ function getInitialMessage(role, user) {
   return {
     id: 'welcome',
     sender: 'bot',
-    text: `Hi ${firstName}! Ask me to find any student${deptLabel} by name, roll no, reg no, email, phone, semester, or blood group — or check marks & attendance.`,
-    suggestions: ['Total students', 'Sem 4 students', 'Blood group O+', 'Results of CST001'],
+    text: `Hi ${firstName}! Ask me anything about students${deptLabel}, toppers, low attendance, department stats, grading/import guides, calculator, or CS concepts.`,
+    suggestions: ['Total students', 'Topper in Sem 4', 'Low attendance', 'Grading scale'],
     students: [],
   };
 }
@@ -103,7 +103,7 @@ function StudentChatbot() {
               </div>
               <div>
                 <div className="text-sm font-black text-white flex items-center gap-1.5">
-                  Student Finder AI
+                  Campus AI Assistant
                   <Sparkles className="w-3.5 h-3.5 text-cyan-200 animate-pulse" />
                 </div>
                 <div className="text-[10px] font-bold uppercase tracking-widest text-indigo-100 flex items-center gap-1.5">
@@ -137,7 +137,7 @@ function StudentChatbot() {
             {messages.map((msg) => (
               <div key={msg.id} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
                 <div
-                  className={`max-w-[88%] px-4 py-2.5 rounded-2xl text-xs font-medium leading-relaxed ${
+                  className={`max-w-[88%] px-4 py-2.5 rounded-2xl text-xs font-medium leading-relaxed whitespace-pre-line ${
                     msg.sender === 'user'
                       ? 'bg-indigo-600 text-white font-bold rounded-br-sm shadow-md'
                       : 'bg-slate-800 border border-slate-700 text-slate-100 rounded-bl-sm'
@@ -297,7 +297,7 @@ function StudentChatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={role === 'teacher' ? 'Name, roll no, sem 4, O+, marks...' : 'Ask about profile, results...'}
+              placeholder={role === 'teacher' ? 'Ask anything: student, topper, low attendance, math...' : 'Ask anything: marks, %, attendance, DBMS...'}
               className="flex-1 bg-slate-900/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400/60 outline-none"
             />
             <button

@@ -1223,6 +1223,55 @@ test('chatbot endpoint finds students by name/roll/semester/blood group/marks/at
   assert.equal(qStudent.status, 200);
   assert.equal(qStudent.data.students.length, 1);
   assert.equal(qStudent.data.students[0].roll_no, 'CST001');
+
+  // Expanded Q&A: topper, semester breakdown, grading FAQ, math calculator, CS concept, student percentage
+  const qTop = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'Topper in Sem 4' }),
+  });
+  assert.equal(qTop.status, 200);
+  assert.ok(qTop.data.reply.includes('CST001'));
+
+  const qSem = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tToken}` },
+    body: JSON.stringify({ message: 'semester breakdown' }),
+  });
+  assert.equal(qSem.status, 200);
+  assert.ok(qSem.data.reply.includes('Semester'));
+
+  const qFaq = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sLogin.data.token}` },
+    body: JSON.stringify({ message: 'What is the grading scale?' }),
+  });
+  assert.equal(qFaq.status, 200);
+  assert.ok(qFaq.data.reply.includes('O (Outstanding)'));
+
+  const qMath = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sLogin.data.token}` },
+    body: JSON.stringify({ message: 'calculate (420 / 500) * 100' }),
+  });
+  assert.equal(qMath.status, 200);
+  assert.ok(qMath.data.reply.includes('84'));
+
+  const qConcept = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sLogin.data.token}` },
+    body: JSON.stringify({ message: 'What is DBMS?' }),
+  });
+  assert.equal(qConcept.status, 200);
+  assert.ok(qConcept.data.reply.includes('DBMS'));
+
+  const qMyPct = await apiJson('/api/chatbot/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sLogin.data.token}` },
+    body: JSON.stringify({ message: 'What is my percentage?' }),
+  });
+  assert.equal(qMyPct.status, 200);
+  assert.ok(qMyPct.data.reply.includes('90.00%'));
 });
 
 
