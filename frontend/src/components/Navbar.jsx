@@ -3,7 +3,7 @@ import { AuthContext } from '../context/AuthContextInterface';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
   LogOut, LayoutDashboard, Users, GraduationCap,
-  UserCheck, PieChart, Menu, X
+  UserCheck, PieChart, Menu, X, ScanFace, QrCode, ScanLine
 } from 'lucide-react';
 
 function Navbar() {
@@ -23,8 +23,20 @@ function Navbar() {
     { to: '/teacher/students', label: 'Students', icon: Users },
     { to: '/teacher/marks', label: 'Results', icon: GraduationCap },
     { to: '/teacher/attendance', label: 'Attendance', icon: UserCheck },
+    { to: '/faculty/qr-scan', label: 'QR Scan', icon: ScanLine },
+    { to: '/faculty/qr-attendance', label: 'Show QR', icon: QrCode },
+    { to: '/faculty/face-attendance', label: 'Face Scan', icon: ScanFace },
     { to: '/teacher/analytics', label: 'Analytics', icon: PieChart },
   ];
+
+  const studentNav = [
+    { to: '/student/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/student/my-qr', label: 'My QR', icon: QrCode },
+    { to: '/student/scan', label: 'Scan QR', icon: ScanLine },
+    { to: '/student/face-enrolment', label: 'Face Enrol', icon: ScanFace },
+  ];
+
+  const navItems = role === 'teacher' ? teacherNav : role === 'student' ? studentNav : [];
 
   const userInitial = user?.name ? user.name.trim().charAt(0).toUpperCase() : 'U';
 
@@ -52,11 +64,11 @@ function Navbar() {
               </div>
             </Link>
 
-            {role === 'teacher' && (
+            {navItems.length > 0 && (
               <>
                 <div className="hidden lg:block h-6 w-px bg-slate-800" />
                 <div className="hidden lg:flex items-center gap-1 h-full">
-                  {teacherNav.map((item) => {
+                  {navItems.map((item) => {
                     const Icon = item.icon;
                     const active = location.pathname.startsWith(item.to);
                     return (
@@ -107,7 +119,7 @@ function Navbar() {
                   <span className="hidden sm:inline">Sign Out</span>
                 </button>
 
-                {role === 'teacher' && (
+                {navItems.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setMobileOpen((prev) => !prev)}
@@ -123,9 +135,9 @@ function Navbar() {
         </div>
 
         {/* Mobile / Tablet Navigation Drawer */}
-        {role === 'teacher' && mobileOpen && (
+        {navItems.length > 0 && mobileOpen && (
           <div className="lg:hidden py-3 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {teacherNav.map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
               const active = location.pathname.startsWith(item.to);
               return (

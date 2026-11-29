@@ -7,12 +7,16 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "copy:face-models": "node scripts/copy-face-models.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@vladmandic/face-api": "^1.7.15",
     "axios": "^1.21.1",
     "lucide-react": "^1.83.0",
+    "qr-scanner": "^1.4.2",
+    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",

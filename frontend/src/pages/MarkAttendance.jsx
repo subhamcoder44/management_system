@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import api from '../api/axios';
-import { Search, Save, ArrowLeft, Loader2, CheckCircle, XCircle } from 'lucide-react';
+import { saveAttendanceRecords } from '../api/attendanceApi';
+import { Search, Save, ArrowLeft, Loader2, CheckCircle, XCircle, ScanFace, QrCode } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContextInterface';
 import { DEPARTMENTS } from '../constants/departments';
@@ -49,20 +50,16 @@ function MarkAttendance() {
   };
 
   const handleSave = async () => {
-    const attendance_data = Object.keys(attendance).map((id) => ({
-      student_id: parseInt(id, 10),
-      status: attendance[id],
-    }));
-    if (attendance_data.length === 0) return;
+    if (Object.keys(attendance).length === 0) return;
 
     setSaving(true);
     setMessage(null);
     try {
-      await api.post('/attendance', { date, attendance_data });
+      await saveAttendanceRecords(date, attendance);
       setMessage({ type: 'success', text: 'Attendance recorded successfully!' });
     } catch (err) {
       console.error(err);
-      setMessage({ type: 'error', text: err.response?.data?.message || 'Failed to save attendance' });
+      setMessage({ type: 'error', text: err.response?.data?.message || err.message || 'Failed to save attendance' });
     } finally {
       setSaving(false);
     }
@@ -74,15 +71,43 @@ function MarkAttendance() {
   return (
     <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 animate-enter-3d">
       <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <button
-            onClick={() => navigate('/teacher/dashboard')}
-            className="flex items-center text-cyan-400 hover:text-cyan-300 font-bold mb-4 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Dashboard
-          </button>
-          <h1 className="text-4xl font-black text-white tracking-tight">Mark Attendance</h1>
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <button
+              onClick={() => navigate('/teacher/dashboard')}
+              className="flex items-center text-cyan-400 hover:text-cyan-300 font-bold mb-4 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Dashboard
+            </button>
+            <h1 className="text-4xl font-black text-white tracking-tight">Mark Attendance</h1>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => navigate('/faculty/qr-scan')}
+              className="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow-lg cursor-pointer"
+            >
+              <QrCode className="w-4 h-4" />
+              Scan Student QR
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/faculty/qr-attendance')}
+              className="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/40 shadow-lg cursor-pointer"
+            >
+              <QrCode className="w-4 h-4" />
+              QR Attendance
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/faculty/face-attendance')}
+              className="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider bg-cyan-600 hover:bg-cyan-500 text-white border border-cyan-400/40 shadow-lg cursor-pointer"
+            >
+              <ScanFace className="w-4 h-4" />
+              Face Detector Attendance
+            </button>
+          </div>
         </div>
 
         {/* Selection Form */}

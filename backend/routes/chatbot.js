@@ -1,6 +1,7 @@
 const express = require('express');
 const pool = require('../config/db');
 const { authenticate } = require('../middleware/auth');
+const { answerGeneralWithFreeApis } = require('../assistant/freeFallback');
 
 const router = express.Router();
 
@@ -348,6 +349,36 @@ async function tryExternalAIFallback(question, contextHint) {
     } catch {
       // Fall through cleanly
     }
+  }
+
+  // Free keyless OpenAI-compatible Pollinations + Wikipedia/DuckDuckGo fallback
+  if (String(process.env.LLM_FREE_ENABLED ?? 'true').toLowerCase() !== 'false') {
+    try {
+      const resp = await fetch(process.env.LLM_FREE_URL || 'https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: process.env.LLM_FREE_MODEL || 'openai',
+          messages: [
+            { role: 'system', content: `You are Nexa, a helpful Student Management & General Assistant. ${contextHint} Keep replies concise and accurate.` },
+            { role: 'user', content: question },
+          ],
+          max_tokens: 300,
+          temperature: 0.2,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        const text = data?.choices?.[0]?.message?.content;
+        if (text && text.trim()) return text.trim();
+      }
+    } catch {
+      // Fall through to free knowledge APIs
+    }
+
+    const freeKnowledge = await answerGeneralWithFreeApis(question);
+    if (freeKnowledge) return freeKnowledge;
   }
 
   return null;

@@ -11,6 +11,9 @@ const resultsRoutes = require('./routes/results');
 const analyticsRoutes = require('./routes/analytics');
 const attendanceRoutes = require('./routes/attendance');
 const chatbotRoutes = require('./routes/chatbot');
+const assistantRoutes = require('./routes/assistant');
+const { studentQrRouter, adminQrRouter } = require('./routes/studentQr');
+const { isQrSigningConfigured } = require('./qr/payload');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -43,7 +46,10 @@ app.use('/api/students', studentRoutes);
 app.use('/api/results', resultsRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/attendance', attendanceRoutes);
+app.use('/api/student/qr', studentQrRouter);
+app.use('/api/admin', adminQrRouter);
 app.use('/api/chatbot', chatbotRoutes);
+app.use('/api/assistant', assistantRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
@@ -56,6 +62,9 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
+  if (!isQrSigningConfigured()) {
+    console.warn('⚠️  QR_SIGNING_SECRET is missing or <32 chars — Student QR endpoints are disabled until configured.');
+  }
   app.listen(PORT, () => {
     console.log(`\n🚀 Server running on http://localhost:${PORT}`);
     console.log(`📂 Uploads served at http://localhost:${PORT}/uploads`);

@@ -1,16 +1,25 @@
-# React + Vite
+# Student Management System — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind CSS v4 frontend for Student & Faculty Management, including browser-based **Face Attendance** powered by `@vladmandic/face-api`.
 
-Currently, two official plugins are available:
+## Setup & Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run copy:face-models   # Copies TinyFaceDetector, Landmark68Tiny & FaceRecognition models into public/models
+npm run dev
+```
 
-## React Compiler
+### Face Recognition Model Files (`public/models`)
+The face attendance and enrolment pages load quantized TensorFlow.js weights locally from `/models` (no external CDN requests):
+- `tiny_face_detector_model-*`
+- `face_landmark_68_tiny_model-*`
+- `face_recognition_model-*`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Re-run `npm run copy:face-models` after installing or updating `@vladmandic/face-api` to refresh `public/models/`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Privacy & Liveness Notes
+- Face recognition runs 100% inside the browser (~5 fps detection, pauses automatically when the tab is hidden).
+- Only 128-dimension numeric face vectors are stored — no photos or video frames are saved or uploaded.
+- Both enrolment and Kiosk Attendance require an **Eye Aspect Ratio (EAR)** blink liveness check before confirming.
+- Faculty review all recognized students and manually approve/save attendance via the review table.

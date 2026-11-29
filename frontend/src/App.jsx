@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { AuthContext } from './context/AuthContextInterface';
@@ -19,6 +19,13 @@ import StudentDashboard from './pages/StudentDashboard';
 import EnterMarks from './pages/EnterMarks';
 import AnalyticsDashboard from './pages/AnalyticsDashboard';
 import MarkAttendance from './pages/MarkAttendance';
+
+const FaceAttendance = lazy(() => import('./pages/FaceAttendance'));
+const FaceEnrolment = lazy(() => import('./pages/FaceEnrolment'));
+const QrAttendance = lazy(() => import('./pages/QrAttendance'));
+const StudentScan = lazy(() => import('./pages/StudentScan'));
+const FacultyQrScan = lazy(() => import('./pages/FacultyQrScan'));
+const StudentMyQr = lazy(() => import('./pages/StudentMyQr'));
 
 function AppInner() {
   const { token, role } = useContext(AuthContext);
@@ -51,11 +58,99 @@ function AppInner() {
             <Route path="/teacher/marks" element={<EnterMarks />} />
             <Route path="/teacher/analytics" element={<AnalyticsDashboard />} />
             <Route path="/teacher/attendance" element={<MarkAttendance />} />
+            <Route
+              path="/faculty/face-attendance"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Face Attendance...</div>}>
+                  <FaceAttendance />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/teacher/face-attendance"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Face Attendance...</div>}>
+                  <FaceAttendance />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/faculty/face-enrolment"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Face Enrolment...</div>}>
+                  <FaceEnrolment />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/teacher/face-enrolment"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Face Enrolment...</div>}>
+                  <FaceEnrolment />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/faculty/qr-attendance"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading QR Attendance...</div>}>
+                  <QrAttendance />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/teacher/qr-attendance"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading QR Attendance...</div>}>
+                  <QrAttendance />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/faculty/qr-scan"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Student QR Scanner...</div>}>
+                  <FacultyQrScan />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/teacher/qr-scan"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Student QR Scanner...</div>}>
+                  <FacultyQrScan />
+                </Suspense>
+              }
+            />
           </Route>
 
           {/* ── Student Protected Routes ──────────────────────── */}
           <Route element={<ProtectedRoute allowedRole="student" />}>
             <Route path="/student/dashboard" element={<StudentDashboard />} />
+            <Route
+              path="/student/my-qr"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading My QR...</div>}>
+                  <StudentMyQr />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/student/scan"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading QR Scanner...</div>}>
+                  <StudentScan />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/student/face-enrolment"
+              element={
+                <Suspense fallback={<div className="pt-16 p-8 text-center text-slate-300 font-bold">Loading Face Enrolment...</div>}>
+                  <FaceEnrolment />
+                </Suspense>
+              }
+            />
           </Route>
 
           {/* Catch-all */}

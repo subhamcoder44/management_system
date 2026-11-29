@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import api, { BACKEND_URL } from '../api/axios';
-import { Mail, Phone, MapPin, User, FileText, Download, GraduationCap, UserCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, User, FileText, Download, GraduationCap, UserCheck, ScanFace, QrCode } from 'lucide-react';
 import Tilt3DCard from '../components/Tilt3DCard';
 
 function StudentDashboard() {
@@ -87,7 +88,25 @@ function StudentDashboard() {
               Here is your digital student profile & academic pass.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/student/my-qr"
+              className="btn-3d inline-flex items-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/40 text-white rounded-xl text-xs font-black cursor-pointer"
+            >
+              <QrCode className="w-3.5 h-3.5 mr-2" /> My QR ID
+            </Link>
+            <Link
+              to="/student/scan"
+              className="btn-3d inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 text-white rounded-xl text-xs font-black cursor-pointer"
+            >
+              <QrCode className="w-3.5 h-3.5 mr-2" /> Scan QR Attendance
+            </Link>
+            <Link
+              to="/student/face-enrolment"
+              className="btn-3d inline-flex items-center px-4 py-2.5 bg-cyan-600 hover:bg-cyan-500 border border-cyan-400/40 text-white rounded-xl text-xs font-black cursor-pointer"
+            >
+              <ScanFace className="w-3.5 h-3.5 mr-2" /> Face Enrolment
+            </Link>
             <button
               onClick={() => handleExport('pdf')}
               className="btn-3d inline-flex items-center px-4 py-2.5 bg-slate-800 border border-slate-700 text-rose-300 rounded-xl text-xs font-black hover:bg-slate-700 cursor-pointer"

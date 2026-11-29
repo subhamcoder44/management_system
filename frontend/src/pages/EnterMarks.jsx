@@ -124,7 +124,7 @@ function EnterMarks() {
     downloadBlob(
       `/results/student/${lookupStudent.id}/export?format=${format}${semQuery}`,
       `student_${lookupStudent.roll_no}_results.${ext}`
-    );
+    )
   };
 
   const handleLookupResults = async (e) => {

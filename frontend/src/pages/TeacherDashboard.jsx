@@ -3,7 +3,7 @@ import api from '../api/axios';
 import StatCard from '../components/StatCard';
 import Tilt3DCard from '../components/Tilt3DCard';
 import { AuthContext } from '../context/AuthContextInterface';
-import { Users, BookOpen, GraduationCap, PieChart, UserCheck, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Users, BookOpen, GraduationCap, PieChart, UserCheck, Sparkles, ArrowUpRight, ScanFace } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 function TeacherDashboard() {
@@ -77,6 +77,13 @@ function TeacherDashboard() {
                 >
                   <UserCheck className="w-4 h-4 mr-2 text-indigo-400" />
                   Attendance
+                </button>
+                <button
+                  onClick={() => navigate('/faculty/face-attendance')}
+                  className="btn-3d inline-flex items-center px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider text-white bg-cyan-600 hover:bg-cyan-500 border border-cyan-400/40 shadow-lg cursor-pointer"
+                >
+                  <ScanFace className="w-4 h-4 mr-2" />
+                  Face Scan
                 </button>
                 <button
                   onClick={() => navigate('/teacher/students')}
